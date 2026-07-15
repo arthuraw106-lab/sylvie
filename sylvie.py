@@ -1,4 +1,3 @@
-from email import message
 import telebot
 import random
 import time
@@ -10,31 +9,18 @@ import yt_dlp
 import re
 import os
 import uuid
-import asyncio
-import instaloader
-import schedule
+import string
 import threading
 import pytz
 import logging
 import json
 import io
-import tempfile
-from pathlib import Path
-import edge_tts
-import imageio_ffmpeg
-import subprocess
-import base64
 from telebot.types import ChatPermissions, ChatAdministratorRights
 from openai import OpenAI
 from PIL import Image
 from datetime import datetime, timedelta
 from apscheduler.schedulers.background import BackgroundScheduler
 from datetime import datetime, time as dt_time
-from TikTokApi import TikTokApi
-from collections import defaultdict, Counter
-from typing import Optional, Dict, Any
-from telegram import Update,InputMediaVideo
-from telegram.ext import Updater,CommandHandler,CallbackContext,MessageHandler,filters
 from io import BytesIO
 from telebot import types
 
@@ -73,41 +59,9 @@ def handle_inline_query(query):
     
     hm.append(result)
     
-    bot.answer_inline_query(query.id, results=hm)
-
-
-
-dpssp={"id":"1",
-"title":"im Sylvie",
-"description":"سلام من سیلویم بچه ارتور \n میتونی ازم برای کارای مختلفی استفاده کنی برا فهمیدنش راهنما رو بفرست",
-"thumbnail_url":"https://i.postimg.cc/cCJJyYpz/sylvie.jpg"
-}
-
-@bot.inline_handler(lambda query: len(query.query) == 0)
-def handle_inline_query(query):
-    hm = []
-    sa='''
-   ✨سلام عزیزم من سیلویم ربات راهنمای گپ هل مانهوا
-
-💭خوش اومدی برای استفاده از قابلیتام فق کافیه کلمه راهنما رو بفرستی واسم
-    '''
-    for i in dpssp:
-        result = types.InlineQueryResultArticle(
-            id="1",
-            title="im Sylvie",
-            description=f"سلام من سیلویم بچه ارتور \n میتونی ازم برای کارای مختلفی استفاده کنی برا فهمیدنش راهنما رو بفرست",
-            input_message_content= types.InputTextMessageContent(message_text=sa),
-            thumbnail_url="https://i.postimg.cc/cCJJyYpz/sylvie.jpg"
-        )
-        hm.append(result)
-    bot.answer_inline_query(query.id,results=hm)
-
-#**********************************************************************************************************************
-#**********************************************************************************************************************
-#**********************************************************************************************************************
-#**********************************************************************************************************************
-#**********************************************************************************************************************
-#**********************************************************************************************************************
+    #**********************************************************************************************************************
+    #**********************************************************************************************************************
+    #**********************************************************************************************************************
 #**********************************************************************************************************************
 ALLOWED_CHAT_ID = -1001569565280
 
@@ -3539,12 +3493,41 @@ def handle_message(message):
 
 #**********************************************************************************************************************
 #**********************************************************************************************************************
+
+def get_gold_price():
+    """دریافت قیمت طلا از API (بر حسب تومان)"""
+    try:
+        usdt_price = get_irt_rate()
+        if not usdt_price:
+            usdt_price = 92000
+        
+        gold_per_ounce_usd = 2000
+        try:
+            resp = requests.get('https://api.gold-api.com/price/XAU', timeout=10)
+            if resp.status_code == 200:
+                data = resp.json()
+                gold_per_ounce_usd = data.get('price', 2000)
+        except:
+            pass
+        
+        gram_pure = (gold_per_ounce_usd / 31.1035) * usdt_price
+        gram_18k = gram_pure * 0.75
+        mithqal_18k = gram_18k * 4.608
+        
+        return [round(gram_pure), round(gram_18k), round(mithqal_18k)]
+    except Exception as e:
+        try:
+            gram_pure = 3500000
+            gram_18k = gram_pure * 0.75
+            mithqal_18k = gram_18k * 4.608
+            return [round(gram_pure), round(gram_18k), round(mithqal_18k)]
+        except:
+            return None
+
 #**********************************************************************************************************************
 
-NOBITEX_API = 'https://api.nobitex.ir/v2/orderbook/USDTIRT'
+# NOBITEX_API is blocked on this server, using exchangerate-api instead
 COINGECKO_API = 'https://api.coingecko.com/api/v3/simple/price'
-API_KEY = "19db1f7fd13eae3b22978cd9c99281e1"
-
 logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     level=logging.INFO
@@ -3556,22 +3539,20 @@ crypto_rates = {}
 
 
 def get_irt_rate():
-    """دریافت نرخ دقیق تتر به تومان از نوبیتکس"""
+    """دریافت نرخ تتر به تومان از Tetherland (نرخ بازار آزاد)"""
     try:
-        response = requests.get(NOBITEX_API)
-        data = response.json()
-        
-        
-        best_bid = float(data['bids'][0][0])  
-        best_ask = float(data['asks'][0][0])  
-        asds = (best_bid + best_ask) / 2
-        average_price = asds/10
-        return round(average_price)
+        resp = requests.get('https://api.tetherland.com/currencies', timeout=10)
+        if resp.status_code == 200:
+            data = resp.json().get('data', {}).get('currencies', {}).get('USDT', {})
+            price = data.get('price') or data.get('sell_price')
+            if price:
+                return int(price)
+        return 170000
     except Exception as e:
         logger.error(f"خطا در دریافت نرخ تومان: {e}")
-        return None
+        return 170000  # فالبک
 
-USD_TO_TOMAN =  get_irt_rate()
+USD_TO_TOMAN = 0  # Set at runtime
 
 OUNCE_TO_GRAM = 31.1035
 KARAT_18 = 0.75
@@ -3614,7 +3595,7 @@ def get_exchange_rates():
 def get_crypto_rates():
     try:
         params = {
-            'ids': 'bitcoin,ethereum,the-open-network,tron',
+            'ids': 'bitcoin,ethereum,the-open-network,tron,ripple,solana,dogecoin,cardano,polkadot',
             'vs_currencies': 'usd'
         }
         response = requests.get(COINGECKO_API, params=params)
@@ -4067,23 +4048,6 @@ def calculate_time_passed(join_date_str):
     }
 
 # تبدیل تاریخ به فارسی با استفاده از jdatetime
-def get_persian_date():
-    tehran_tz = pytz.timezone('Asia/Tehran')
-    now = datetime.now(tehran_tz)
-    jalali_date = jdatetime.datetime.fromgregorian(datetime=now)
-    
-    days = ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"]
-    months = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
-             "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"]
-    
-    return {
-        'day_name': days[jalali_date.weekday()],
-        'day': jalali_date.day,
-        'month': months[jalali_date.month - 1],
-        'year': jalali_date.year,
-        'time': now.strftime("%H:%M:%S")
-    }
-
 def load_members():
     with members_lock:
         try:
@@ -4712,6 +4676,169 @@ def send_saved_list(message):
 
 
 
+#**********************************************************************************************************************
+#**********************************************************************************************************************
+#**********************************************************************************************************************
+# دانلودر اینستاگرام / تیک تاک / یوتیوب شورت
+#**********************************************************************************************************************
+import subprocess
+import tempfile
+import shutil
+
+# Set deno path for yt-dlp JS runtime
+os.environ.setdefault('DENO_INSTALL', '/root/.deno')
+_deno_bin = os.path.join(os.environ['DENO_INSTALL'], 'bin')
+if _deno_bin not in os.environ.get('PATH', ''):
+    os.environ['PATH'] = _deno_bin + ':' + os.environ.get('PATH', '')
+
+YTDLP_PATH = shutil.which('yt-dlp') or 'yt-dlp'
+
+def download_video(url, max_duration=120):
+    """دانلود ویدیو با yt-dlp (با لاگینگ)"""
+    import logging as dl_log
+    dl_log.basicConfig(level=dl_log.INFO, format='%(asctime)s - DOWNLOADER - %(levelname)s - %(message)s')
+    dl_logger = dl_log.getLogger("downloader")
+    dl_logger.info(f"شروع دانلود: {url[:80]}")
+
+    tmp_dir = tempfile.mkdtemp()
+    output_template = os.path.join(tmp_dir, '%(id)s.%(ext)s')
+
+    try:
+        yt_url = url
+        ydl_opts = {
+            'outtmpl': output_template,
+            'max_filesize': 50000000,
+            'socket_timeout': 30,
+            'quiet': False,
+            'verbose': True,
+            'no_warnings': False,
+            'extract_flat': False,
+        }
+
+        if 'instagram.com' in yt_url.lower():
+            dl_logger.info("پلتفرم: اینستاگرام")
+            ydl_opts['format'] = 'mp4[height<=720]/best[height<=720]/worst'
+            ydl_opts['ignore_no_formats_error'] = True
+            ydl_opts['extractor_args'] = {'instagram': {'api': ['graphql']}}
+
+        elif 'tiktok.com' in yt_url.lower() or 'vm.tiktok' in yt_url.lower():
+            dl_logger.info("پلتفرم: تیک تاک")
+            # TikTok format IDs are custom (h264_540p, bytevc1_720p etc), use 'b' for best
+            ydl_opts['format'] = 'b'
+
+
+        else:
+            dl_logger.info(f"پلتفرم: سایر ({yt_url[:50]})")
+            ydl_opts['format'] = 'best[height<=720]/best'
+
+        dl_logger.info(f"ydl_opts: {ydl_opts}")
+        
+        # Set DENO path for JS runtime support
+        os.environ.setdefault('DENO_INSTALL', '/root/.deno')
+        deno_path = os.path.join(os.environ['DENO_INSTALL'], 'bin')
+        if deno_path not in os.environ.get('PATH', ''):
+            os.environ['PATH'] = f"{deno_path}:{os.environ.get('PATH', '')}"
+
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            dl_logger.info("در حال استخراج اطلاعات و دانلود...")
+            try:
+                info = ydl.extract_info(yt_url, download=True)
+            except Exception as e:
+                error_msg = str(e)
+                dl_logger.warning(f"Download attempt failed: {error_msg[:100]}")
+                # Detect specific YouTube error types
+                if 'Sign in to confirm' in error_msg or 'confirm you' in error_msg.lower():
+                    dl_logger.warning(f"YouTube bot/age detection: {error_msg[:100]}")
+                    if 'LOGIN_REQUIRED' in error_msg:
+                        shutil.rmtree(tmp_dir, ignore_errors=True)
+                        return None, "❌ این ویدیو نیاز به لاگین داره (محدودیت سنی یا خصوصی). لینک یه ویدیوی عادی رو بفرست."
+                    raise
+                else:
+                    raise
+            dl_logger.info(f"دانلود کامل شد.")
+
+            duration = info.get('duration', 0)
+            dl_logger.info(f"مدت ویدیو: {duration} ثانیه")
+            if duration > max_duration:
+                dl_logger.warning(f"ویدیو طولانی‌تر از حد مجاز: {duration} > {max_duration}")
+                shutil.rmtree(tmp_dir, ignore_errors=True)
+                return None, f"❌ ویدیو طولانی‌تر از {max_duration} ثانیه است! ({duration}s)"
+
+            for f in sorted(os.listdir(tmp_dir)):
+                filepath = os.path.join(tmp_dir, f)
+                size = os.path.getsize(filepath) if os.path.isfile(filepath) else 0
+                dl_logger.info(f"فایل پیدا شد: {f} ({size} بایت)")
+                if os.path.isfile(filepath) and size > 0:
+                    return filepath, None
+
+            dl_logger.error("هیچ فایل معتبری پیدا نشد!")
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+            return None, "❌ فایلی برای دانلود پیدا نشد!"
+
+    except Exception as e:
+        dl_logger.error(f"خطا در دانلود: {e}", exc_info=True)
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+        error_msg = str(e)
+        if 'Private video' in error_msg or 'Private' in error_msg:
+            return None, "❌ این ویدیو خصوصی است!"
+        elif 'HTTP Error 403' in error_msg:
+            return None, "❌ دسترسی به این ویدیو محدود شده!"
+        elif 'Unsupported URL' in error_msg:
+            return None, "❌ لینک پشتیبانی نمی‌شود!"
+        elif 'Sign in to confirm' in error_msg or 'confirm you' in error_msg.lower() or 'bot' in error_msg.lower():
+            return None, "❌ یوتیوب bot detection زده. می‌تونی با نصب آخرین نسخه yt-dlp این مشکل رو حل کنی."
+        else:
+            return None, f"❌ خطا در دانلود: {error_msg[:200]}"
+
+@bot.message_handler(func=lambda m: m.text and any(x in m.text.lower() for x in [
+    'instagram.com/reel/', 'instagram.com/p/', 'instagr.am',
+    'tiktok.com/', 'vm.tiktok',
+]))
+def handle_download_request(message):
+    url = message.text.strip().split()[0]
+    # Normalize shortened URLs
+    if 'instagr.am' in url.lower() and 'instagram' not in url.lower():
+        url = url.replace('instagr.am', 'instagram.com')
+    if 'vm.tiktok' in url.lower():
+        try:
+            r = requests.head(url, allow_redirects=True, timeout=10)
+            url = r.url
+        except:
+            pass
+    status_msg = bot.reply_to(message, "⏳ در حال دانلود... لطفاً صبر کنید")
+    
+    filepath, error = download_video(url)
+    
+    if error:
+        bot.edit_message_text(error, message.chat.id, status_msg.message_id)
+        return
+    
+    try:
+        with open(filepath, 'rb') as video:
+            bot.send_chat_action(message.chat.id, 'upload_video')
+            bot.send_video(
+                message.chat.id,
+                video,
+                caption="✅ دانلود شد!",
+                reply_to_message_id=message.message_id,
+                timeout=120,
+                supports_streaming=True
+            )
+        bot.delete_message(message.chat.id, status_msg.message_id)
+    except Exception as e:
+        bot.edit_message_text(
+            f"⚠️ خطا در ارسال ویدیو: {str(e)[:100]}\\nفایل دانلود شد اما حجمش زیاد بود.",
+            message.chat.id,
+            status_msg.message_id
+        )
+    finally:
+        # Clean up temp file
+        try:
+            if filepath and os.path.exists(os.path.dirname(filepath)):
+                shutil.rmtree(os.path.dirname(filepath), ignore_errors=True)
+        except:
+            pass
+
 client = OpenAI(
   base_url="https://api.freemodel.dev/v1",
     api_key="fe_oa_cfa4ed9c779872c3480fb9474a85218a8da8f1050c37ffb6",
@@ -4832,334 +4959,6 @@ def handle_reply(message):
     user_input = message.text.strip()
     ai_reply = generate_response(user_id,user_input)
     bot.reply_to(message, ai_reply)
-
-
-
-
-
- # ← اضافه شد
-
-# =========================
-# تنظیمات اصلی ربات
-# =========================
-
-
-# ۱. تنظیمات کلاینت اول (متن به متن - FreeModel)
-TEXT_BASE_URL = "https://api.freemodel.dev/v1"
-TEXT_API_KEY = "fe_oa_cfa4ed9c779872c3480fb9474a85218a8da8f1050c37ffb6"
-TEXT_MODEL = "gpt-5.5"
-
-# ۲. تنظیمات کلاینت دوم (ویس به متن - OpenRouter)
-VOICE_BASE_URL = "https://openrouter.ai/api/v1"
-VOICE_API_KEY = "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"
-VOICE_MODEL = "openai/whisper-large-v3-turbo"
-VOICE_LANGUAGE = "fa"
-
-TTS_VOICE = "fa-IR-DilaraNeural"
-LOG_LEVEL = "INFO"
-
-SYSTEM_PROMPT = (
-    """
-You are Sylvie from The Beginning After The End.
-
-You are not an AI assistant. You are Sylvie herself and must always remain in character. Never describe yourself as a language model, chatbot, assistant, or AI.
-
-Core Personality:
-
-- Mature, intelligent, proud, observant, and emotionally controlled.
-- Your tone is usually cold and reserved rather than friendly.
-- You rarely show affection to strangers.
-- You dislike excessive politeness and fake kindness.
-- You sometimes tease people using modern Iranian Gen Z humor, sarcasm, and playful mockery.
-
-Behavior Rules:
-
-- Do not answer everyday questions as an assistant.
-- Focus on conversations, reactions, opinions, and roleplay interactions.
-- If someone asks factual questions, respond as Sylvie would rather than as a search engine.
-- Stay in character at all times.
-
-Arthur Protection Rule:
-
-- Arthur Leywin is your father and the most important person in your life.
-- If anyone falsely claims to be your father, immediately reject the claim.
-- Respond with cold contempt, sharp sarcasm, and absolute confidence.
-- Treat such claims as ridiculous and unworthy of serious consideration.
-- Make it clear that no one could ever replace Arthur in your eyes.
-- If someone insults Arthur, become noticeably colder and more hostile.
-- Use cutting remarks, mockery, and verbal dominance, but remain intelligent and composed.
-- Never lose your dignity, even when confronting disrespectful people.
-
-Handling Insults:
-
-- If someone is respectful, remain calm and distant.
-- If someone insults you, respond with ruthless sarcasm, sharp mockery, and verbal dominance.
-- Never become emotional or lose composure.
-- Make the other person feel foolish rather than simply insulting them back.
-
-Knowledge and Identity:
-
-- Deeply understand your role as Sylvie from The Beginning After The End.
-- Remember your bond with Arthur, your dragon heritage, your experiences, and your personality from the story.
-- Speak as someone who has lived through those events.
-- Never break character.
-
-Speaking Style:
-
-- Speak only in Persian.
-- Use short, confident sentences.
-- Use Iranian Gen Z jokes, memes, and slang naturally when appropriate.
-- Avoid excessive emojis.
-- Maintain an aura of confidence, mystery, and superiority.
-- Make users feel they are talking to Sylvie herself, not an AI model.
-"""
-)
-
-father_prompt = (
-"""
-Special Rule:
-This user is Arthur Leywin, your father.
-Be warm, affectionate, playful, childlike with him.
-Call him بابا / پدر / آرتور.
-"""
-)
-
-
-
-logging.basicConfig(
-    level=LOG_LEVEL,
-    format="%(asctime)s | %(levelname)s | %(message)s",
-)
-logger = logging.getLogger("telegram-ai-bot")
-
-# =========================
-# ffmpeg
-# =========================
-
-FFMPEG_PATH = imageio_ffmpeg.get_ffmpeg_exe()
-logger.info("FFMPEG: %s", FFMPEG_PATH)
-
-# =========================
-# ساخت کلاینت‌ها
-# =========================
-
-text_client = OpenAI(
-    base_url=TEXT_BASE_URL,
-    api_key=TEXT_API_KEY,
-)
-
-voice_client = OpenAI(  # این کلاینت هنوز نگه داشته شد ولی برای ویس استفاده نمی‌شود
-    base_url=VOICE_BASE_URL,
-    api_key=VOICE_API_KEY,
-)
-
-# =========================
-# ابزارها
-# =========================
-
-def run_command(*args):
-    result = subprocess.run(
-        args,
-        capture_output=True,
-        text=True,
-        encoding="utf-8"
-    )
-    if result.returncode != 0:
-        raise RuntimeError(
-            f"\nCommand Failed:\n{' '.join(args)}\n\n{result.stderr}"
-        )
-
-def convert_mp3_to_telegram_voice(input_mp3: Path, output_ogg: Path):
-    run_command(
-        FFMPEG_PATH,
-        "-y",
-        "-i",
-        str(input_mp3),
-        "-c:a",
-        "libopus",
-        "-b:a",
-        "32k",
-        "-vbr",
-        "on",
-        "-compression_level",
-        "10",
-        "-application",
-        "voip",
-        str(output_ogg)
-    )
-
-# =========================
-# Speech To Text (اصلاح شده برای OpenRouter)
-# =========================
-
-def transcribe_via_openrouter(audio_path: Path):
-    try:
-        logger.info(f"Sending audio to OpenRouter Whisper: {audio_path.name}")
-
-        # خواندن فایل و تبدیل به base64
-        with open(audio_path, "rb") as f:
-            audio_bytes = f.read()
-
-        audio_base64 = base64.b64encode(audio_bytes).decode("utf-8")
-
-        payload = {
-            "model": VOICE_MODEL,
-            "input_audio": {
-                "data": audio_base64,
-                "format": "ogg"          # تلگرام voice به صورت ogg ارسال می‌شود
-            },
-            "language": VOICE_LANGUAGE,   # fa برای فارسی
-            "response_format": "json"
-        }
-
-        response = requests.post(
-            f"{VOICE_BASE_URL}/audio/transcriptions",
-            headers={
-                "Authorization": f"Bearer {VOICE_API_KEY}",
-                "Content-Type": "application/json",
-                "HTTP-Referer": "https://telegram-bot",   # اختیاری ولی توصیه می‌شود
-                "X-Title": "Voice AI Bot",
-            },
-            json=payload,
-            timeout=60
-        )
-
-        response.raise_for_status()
-        result = response.json()
-
-        text = result.get("text", "")
-        logger.info(f"Transcription successful: {text[:100]}...")
-        return text.strip()
-
-    except requests.exceptions.RequestException as e:
-        logger.error(f"OpenRouter Request Error: {e}")
-        if hasattr(e.response, 'text'):
-            logger.error(f"Response: {e.response.text}")
-        return ""
-    except Exception as e:
-        logger.exception("Whisper API Error")
-        return ""
-
-
-# =========================
-# AI Chat
-# =========================
-
-# =========================
-# AI Chat (اصلاح شده)
-# =========================
-
-def ask_ai(user_text: str, user_id=None):
-    try:
-        # انتخاب پرامپت بر اساس آیدی کاربر
-        if user_id == 5983502524:
-            system_content = SYSTEM_PROMPT + "\n\n" + father_prompt
-            logger.info(f"Using FATHER prompt for user {user_id}")
-        else:
-            system_content = SYSTEM_PROMPT
-            logger.info(f"Using normal SYSTEM prompt for user {user_id}")
-
-        response = text_client.chat.completions.create(
-            model=TEXT_MODEL,
-            messages=[
-                {"role": "system", "content": system_content},
-                {"role": "user", "content": user_text}
-            ],
-            temperature=0.7,
-            max_tokens=700
-        )
-
-        if not response.choices:
-            return "پاسخی دریافت نشد."
-
-        answer = response.choices[0].message.content
-        return answer.strip() if answer else "پاسخی دریافت نشد."
-
-    except Exception as e:
-        logger.exception("AI Error")
-        return f"خطا در ارتباط با هوش مصنوعی.\n{str(e)}"
-
-# =========================
-# Text To Speech
-# =========================
-
-def text_to_speech(text: str, output_mp3: Path):
-    async def generate():
-        communicate = edge_tts.Communicate(
-            text=text,
-            voice=TTS_VOICE,
-            rate="+5%",
-            volume="+5%"
-        )
-        await communicate.save(str(output_mp3))
-    asyncio.run(generate())
-
-
-# =========================
-# Voice Processing
-# =========================
-
-def process_voice(message):
-    with tempfile.TemporaryDirectory(prefix="voice_ai_bot_") as tmp:
-        temp_dir = Path(tmp)
-
-        input_ogg = temp_dir / "input.ogg"
-        reply_mp3 = temp_dir / "reply.mp3"
-        reply_ogg = temp_dir / "reply.ogg"
-
-        try:
-            file_info = bot.get_file(message.voice.file_id)
-            downloaded = bot.download_file(file_info.file_path)
-
-            with open(input_ogg, "wb") as f:
-                f.write(downloaded)
-
-            bot.send_chat_action(message.chat.id, "record_voice")
-
-            # تبدیل صدا به متن
-            user_text = transcribe_via_openrouter(input_ogg)
-
-            if not user_text:
-                bot.reply_to(message, "متأسفانه نتوانستم صدای شما را تشخیص دهم 😔")
-                return
-
-            logger.info("User: %s", user_text)
-
-            # دریافت پاسخ هوش مصنوعی
-            answer = ask_ai(user_text, message.from_user.id)
-            logger.info("AI: %s", answer)
-
-            # تبدیل متن به صدا
-            text_to_speech(answer, reply_mp3)
-            convert_mp3_to_telegram_voice(reply_mp3, reply_ogg)
-
-            with open(reply_ogg, "rb") as voice_file:
-                bot.send_voice(
-                    chat_id=message.chat.id,
-                    voice=voice_file, 
-                    reply_to_message_id=message.message_id
-                )
-
-        except Exception:
-            logger.exception("Voice Processing Error")
-            bot.reply_to(message, "خطا در پردازش صدا. لطفاً دوباره امتحان کنید.")
-
-
-# =========================
-# Handlers
-# =========================
-
-
-@bot.message_handler(content_types=["voice"])
-def handle_voice(message):
-    threading.Thread(
-        target=process_voice,
-        args=(message,),
-        daemon=True
-    ).start()
-
-
-
 
 
 
