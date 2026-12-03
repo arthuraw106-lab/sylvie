@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="سیلی - پلتفرم امنیت و تست نفوذ هوشمند. مستندات کامل، راهنما و آموزش کار با اپلیکیشن.">
+  <title>سیلی (Sylvie) - مستندات و راهنمای کامل | پلتفرم امنیت و تست نفوذ هوشمند</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    /* ===== CSS Custom Properties - Design Tokens ===== */
+    :root {
+      /* Colors - Warm Neutral Palette (Notion-inspired) */
+      --color-bg: #ffffff;
+      --color-bg-alt: #faf9f7;
+      --color-bg-warm: #f6f5f4;
+      --color-surface: #ffffff;
+      --color-surface-elevated: #ffffff;
+      --color-border: rgba(0, 0, 0, 0.08);
+      --color-border-strong: rgba(0, 0, 0, 0.12);
+      --color-border-subtle: rgba(0, 0, 0, 0.04);
+
+      --color-text-primary: rgba(17, 17, 17, 0.95);
+      --color-text-secondary: #5a5652;
+      --color-text-tertiary: #9b9690;
+      --color-text-quaternary: #c9c4be;
+      --color-text-inverse: #ffffff;
+
+      --color-brand: #1a73e8;
+      --color-brand-hover: #155ab6;
+      --color-brand-light: #e8f0fe;
+      --color-brand-text: #1a73e8;
+
+      --color-success: #1aae39;
+      --color-success-bg: #e8f5e9;
+      --color-warning: #dd5b00;
+      --color-warning-bg: #fff3e0;
+      --color-error: #d93025;
+      --color-error-bg: #fdeaea;
+      --color-info: #0075de;
+      --color-info-bg: #e8f4fd;
+
+      /* Shadows - Multi-layer (Notion-style) */
+      --shadow-sm: rgba(0, 0, 0, 0.02) 0px 1px 2px, rgba(0, 0, 0, 0.01) 0px 0.5px 1px;
+      --shadow-md: rgba(0, 0, 0, 0.03) 0px 4px 8px, rgba(0, 0, 0, 0.02) 0px 2px 4px;
+      --shadow-lg: rgba(0, 0, 0, 0.04) 0px 12px 24px, rgba(0, 0, 0, 0.025) 0px 4px 12px, rgba(0, 0, 0, 0.015) 0px 1px 3px;
+      --shadow-xl: rgba(0, 0, 0, 0.04) 0px 20px 40px, rgba(0, 0, 0, 0.03) 0px 8px 16px, rgba(0, 0, 0, 0.02) 0px 2px 6px;
+      --shadow-card: rgba(0, 0, 0, 0.03) 0px 4px 18px, rgba(0, 0, 0, 0.02) 0px 2px 8px, rgba(0, 0, 0, 0.015) 0px 0.8px 2.5px, rgba(0, 0, 0, 0.01) 0px 0.2px 1px;
+      --shadow-float: rgba(0, 0, 0, 0.02) 0px 2px 8px, rgba(0, 0, 0, 0.015) 0px 1px 3px;
+
+      /* Focus */
+      --focus-ring: 0 0 0 3px rgba(26, 115, 232, 0.25);
+      --focus-outline: 2px solid var(--color-brand);
+
+      /* Typography */
+      --font-sans: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+      /* Spacing Scale */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --space-20: 80px;
+      --space-24: 96px;
+      --space-32: 128px;
+
+      /* Border Radius */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 20px;
+      --radius-pill: 9999px;
+      --radius-full: 50%;
+
+      /* Transitions */
+      --transition-fast: 120ms ease;
+      --transition-base: 200ms ease;
+      --transition-slow: 300ms ease;
+
+      /* Container */
+      --container-max: 1200px;
+      --container-narrow: 800px;
+
+      /* Z-index */
+      --z-dropdown: 100;
+      --z-sticky: 200;
+      --z-modal: 300;
+      --z-toast: 400;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-bg: #0f1113;
+        --color-bg-alt: #16191c;
+        --color-bg-warm: #1a1e22;
+        --color-surface: #16191c;
+        --color-surface-elevated: #1e2227;
+        --color-border: rgba(255, 255, 255, 0.1);
+        --color-border-strong: rgba(255, 255, 255, 0.15);
+        --color-border-subtle: rgba(255, 255, 255, 0.05);
+
+        --color-text-primary: rgba(255, 255, 255, 0.95);
+        --color-text-secondary: #b8b3ac;
+        --color-text-tertiary: #8a857e;
+        --color-text-quaternary: #5a5652;
+
+        --color-brand: #4a90e2;
+        --color-brand-hover: #6ba3e8;
+        --color-brand-light: rgba(26, 115, 232, 0.15);
+
+        --shadow-sm: rgba(0, 0, 0, 0.3) 0px 1px 2px, rgba(0, 0, 0, 0.2) 0px 0.5px 1px;
+        --shadow-md: rgba(0, 0, 0, 0.35) 0px 4px 8px, rgba(0, 0, 0, 0.25) 0px 2px 4px;
+        --shadow-lg: rgba(0, 0, 0, 0.4) 0px 12px 24px, rgba(0, 0, 0, 0.3) 0px 4px 12px, rgba(0, 0, 0, 0.2) 0px 1px 3px;
+        --shadow-card: rgba(0, 0, 0, 0.35) 0px 4px 18px, rgba(0, 0, 0, 0.25) 0px 2px 8px, rgba(0, 0, 0, 0.2) 0px 0.8px 2.5px, rgba(0, 0, 0, 0.15) 0px 0.2px 1px;
+        --shadow-float: rgba(0, 0, 0, 0.3) 0px 2px 8px, rgba(0, 0, 0, 0.2) 0px 1px 3px;
+      }
+    }
+
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.75;
+      color: var(--color-text-primary);
+      background-color: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+      background-color: var(--color-brand-light);
+      color: var(--color-brand-text);
+    }
+
+    /* ===== Typography ===== */
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--color-text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    h1 { font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: -0.03em; }
+    h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); letter-spacing: -0.025em; }
+    h3 { font-size: clamp(1.35rem, 2.5vw, 1.75rem); letter-spacing: -0.02em; }
+    h4 { font-size: clamp(1.125rem, 2vw, 1.375rem); }
+    h5 { font-size: 1rem; font-weight: 600; }
+    h6 { font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-tertiary); }
+
+    p { margin-bottom: var(--space-4); color: var(--color-text-secondary); }
+    p:last-child { margin-bottom: 0; }
+
+    a {
+      color: var(--color-brand);
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+    a:hover { color: var(--color-brand-hover); text-decoration: underline; }
+
+    code, pre, kbd, samp { font-family: var(--font-mono); }
+    code {
+      font-size: 0.9em;
+      padding: 0.15em 0.45em;
+      background-color: var(--color-bg-alt);
+      border-radius: var(--radius-sm);
+      color: var(--color-brand);
+      font-weight: 500;
+    }
+    pre {
+      background-color: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
+      overflow-x: auto;
+      margin: var(--space-6) 0;
+      line-height: 1.6;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+      font-size: 0.875rem;
+      color: var(--color-text-primary);
+    }
+
+    blockquote {
+      border-right: 3px solid var(--color-brand);
+      padding-right: var(--space-5);
+      margin: var(--space-6) 0;
+      color: var(--color-text-secondary);
+      font-style: italic;
+      background-color: var(--color-brand-light);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: var(--space-4) var(--space-5);
+    }
+
+    ul, ol { padding-right: var(--space-6); margin-bottom: var(--space-4); }
+    li { margin-bottom: var(--space-2); color: var(--color-text-secondary); }
+    li::marker { color: var(--color-text-tertiary); }
+
+    img { max-width: 100%; height: auto; border-radius: var(--radius-md); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--space-6) 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: var(--space-3) var(--space-4);
+      text-align: right;
+      border-bottom: 1px solid var(--color-border);
+    }
+    th {
+      background-color: var(--color-bg-alt);
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+    tr:hover td { background-color: var(--color-bg-alt); }
+
+    /* ===== Layout Utilities ===== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--space-6);
+    }
+    .container-narrow { max-width: var(--container-narrow); }
+
+    .section { padding: var(--space-24) 0; }
+    .section-sm { padding: var(--space-16) 0; }
+    .section-lg { padding: var(--space-32) 0; }
+
+    .grid { display: grid; gap: var(--space-6); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-2 { gap: var(--space-2); }
+    .gap-3 { gap: var(--space-3); }
+    .gap-4 { gap: var(--space-4); }
+    .gap-6 { gap: var(--space-6); }
+
+    /* ===== Components ===== */
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-6);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.5;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--color-brand);
+      color: var(--color-text-inverse);
+      border-color: var(--color-brand);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--color-brand-hover);
+      border-color: var(--color-brand-hover);
+      color: var(--color-text-inverse);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background-color: var(--color-surface);
+      color: var(--color-text-primary);
+      border-color: var(--color-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--color-bg-alt);
+      border-color: var(--color-border-strong);
+      text-decoration: none;
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--color-text-primary);
+      border-color: transparent;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--color-bg-alt);
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--color-brand);
+      border-color: var(--color-brand);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--color-brand-light);
+      text-decoration: none;
+    }
+
+    .btn-sm { padding: var(--space-2) var(--space-4); font-size: 0.8125rem; }
+    .btn-lg { padding: var(--space-4) var(--space-8); font-size: 1rem; }
+
+    .btn-icon { padding: var(--space-2); border-radius: var(--radius-full); }
+
+    /* Cards */
+    .card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      transition: all var(--transition-base);
+      overflow: hidden;
+    }
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-border-strong);
+    }
+    .card-header { padding: var(--space-6); border-bottom: 1px solid var(--color-border); }
+    .card-body { padding: var(--space-6); }
+    .card-footer { padding: var(--space-5) var(--space-6); border-top: 1px solid var(--color-border); background-color: var(--color-bg-alt); }
+
+    .card-title { font-size: 1.125rem; font-weight: 700; margin-bottom: var(--space-2); }
+    .card-description { color: var(--color-text-secondary); font-size: 0.9375rem; line-height: 1.6; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-1) var(--space-3);
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.5;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+    .badge-primary { background-color: var(--color-brand-light); color: var(--color-brand); }
+    .badge-success { background-color: var(--color-success-bg); color: var(--color-success); }
+    .badge-warning { background-color: var(--color-warning-bg); color: var(--color-warning); }
+    .badge-error { background-color: var(--color-error-bg); color: var(--color-error); }
+    .badge-info { background-color: var(--color-info-bg); color: var(--color-info); }
+    .badge-neutral { background-color: var(--color-bg-alt); color: var(--color-text-secondary); border: 1px solid var(--color-border); }
+
+    /* Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-sticky);
+      background-color: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    @media (prefers-color-scheme: dark) {
+      .nav { background-color: rgba(15, 17, 19, 0.9); }
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--color-text-primary);
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+
+    .nav-brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--color-brand), #6b8cff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: var(--space-1); }
+    .nav-link {
+      padding: var(--space-2) var(--space-4);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      border-radius: var(--radius-md);
+      transition: all var(--transition-fast);
+      text-decoration: none;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--color-text-primary);
+      background-color: var(--color-bg-alt);
+      text-decoration: none;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: var(--space-3); }
+
+    /* Hero */
+    .hero {
+      padding: var(--space-32) 0;
+      text-align: center;
+      background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-alt) 100%);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      margin-bottom: var(--space-6);
+      background-color: var(--color-brand-light);
+      color: var(--color-brand);
+      border-radius: var(--radius-pill);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .hero h1 { margin-bottom: var(--space-6); max-width: 800px; margin-left: auto; margin-right: auto; }
+    .hero p { font-size: 1.25rem; color: var(--color-text-secondary); max-width: 640px; margin-left: auto; margin-right: auto; margin-bottom: var(--space-8); }
+    .hero-actions { display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap; margin-top: var(--space-8); }
+
+    /* Feature Cards */
+    .feature-card {
+      padding: var(--space-6);
+      text-align: right;
+    }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-4);
+      font-size: 1.5rem;
+    }
+    .feature-icon.primary { background-color: var(--color-brand-light); color: var(--color-brand); }
+    .feature-icon.success { background-color: var(--color-success-bg); color: var(--color-success); }
+    .feature-icon.warning { background-color: var(--color-warning-bg); color: var(--color-warning); }
+    .feature-icon.info { background-color: var(--color-info-bg); color: var(--color-info); }
+    .feature-icon.purple { background-color: #f3e8ff; color: #9333ea; }
+
+    /* Step Cards */
+    .step-card {
+      position: relative;
+      padding: var(--space-6);
+      padding-right: var(--space-14);
+    }
+    .step-number {
+      position: absolute;
+      right: 0;
+      top: var(--space-6);
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-full);
+      background-color: var(--color-brand);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.125rem;
+      flex-shrink: 0;
+    }
+    .step-card::before {
+      content: '';
+      position: absolute;
+      right: 18px;
+      top: 80px;
+      bottom: -var(--space-6);
+      width: 2px;
+      background: linear-gradient(180deg, var(--color-brand), transparent);
+    }
+    .step-card:last-child::before { display: none; }
+
+    /* Code Block with Copy */
+    .code-block {
+      position: relative;
+      background-color: #0d1117;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .code-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-3) var(--space-4);
+      background-color: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.8125rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+    .code-block-header .lang { font-weight: 500; }
+    .code-block pre { margin: 0; background: none; border: none; padding: var(--space-5); }
+    .code-block code { background: none; color: #e6edf3; padding: 0; font-size: 0.875rem; }
+    .copy-btn {
+      padding: var(--space-1) var(--space-3);
+      font-size: 0.75rem;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .copy-btn:hover { background-color: rgba(255, 255, 255, 0.15); color: white; }
+    .copy-btn.copied { background-color: var(--color-success); border-color: var(--color-success); color: white; }
+
+    /* Accordion */
+    .accordion { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+    .accordion-item { border-bottom: 1px solid var(--color-border); }
+    .accordion-item:last-child { border-bottom: none; }
+    .accordion-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-5) var(--space-6);
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      text-align: right;
+      cursor: pointer;
+      transition: background-color var(--transition-fast);
+    }
+    .accordion-trigger:hover { background-color: var(--color-bg-alt); }
+    .accordion-trigger:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--color-brand); }
+    .accordion-icon { transition: transform var(--transition-base); flex-shrink: 0; margin-right: var(--space-3); }
+    .accordion-item.open .accordion-icon { transform: rotate(180deg); }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--transition-slow), padding var(--transition-base);
+    }
+    .accordion-content-inner { padding: 0 var(--space-6) var(--space-6); color: var(--color-text-secondary); line-height: 1.75; }
+
+    /* Sidebar Navigation (Docs) */
+    .docs-layout { display: grid; grid-template-columns: 280px 1fr; gap: var(--space-8); }
+    @media (max-width: 1024px) { .docs-layout { grid-template-columns: 1fr; } }
+
+    .docs-sidebar { position: sticky; top: 88px; height: fit-content; max-height: calc(100vh - 100px); overflow-y: auto; padding: var(--space-6); background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+    .docs-nav { display: flex; flex-direction: column; gap: var(--space-1); }
+    .docs-nav-section { margin-bottom: var(--space-4); }
+    .docs-nav-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-tertiary); padding: var(--space-2) var(--space-3); margin-bottom: var(--space-2); }
+    .docs-nav-link {
+      display: block;
+      padding: var(--space-2) var(--space-3);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: all var(--transition-fast);
+    }
+    .docs-nav-link:hover, .docs-nav-link.active {
+      color: var(--color-brand);
+      background-color: var(--color-brand-light);
+      text-decoration: none;
+    }
+    .docs-nav-link.active { font-weight: 600; }
+
+    .docs-content { min-width: 0; }
+    .docs-content article { background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-8); }
+    .docs-content h2 { margin-top: var(--space-10); margin-bottom: var(--space-4); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
+    .docs-content h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+    .docs-content h3 { margin-top: var(--space-8); margin-bottom: var(--space-3); }
+    .docs-content h4 { margin-top: var(--space-6); margin-bottom: var(--space-3); }
+    .docs-content p { margin-bottom: var(--space-4); }
+    .docs-content ul, .docs-content ol { margin-bottom: var(--space-4); }
+    .docs-content code { font-size: 0.9em; }
+    .docs-content pre { margin: var(--space-6) 0; }
+    .docs-content table { margin: var(--space-6) 0; }
+    .docs-content blockquote { margin: var(--space-6) 0; }
+
+    /* Footer */
+    .footer {
+      background-color: var(--color-bg-alt);
+      border-top: 1px solid var(--color-border);
+      padding: var(--space-16) 0 var(--space-8);
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: var(--space-8); margin-bottom: var(--space-12); }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+
+    .footer-brand { max-width: 300px; }
+    .footer-brand .nav-brand { margin-bottom: var(--space-4); }
+    .footer-brand p { color: var(--color-text-tertiary); font-size: 0.9375rem; line-height: 1.7; }
+    .footer-title { font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-tertiary); margin-bottom: var(--space-4); }
+    .footer-links { display: flex; flex-direction: column; gap: var(--space-2); }
+    .footer-link { color: var(--color-text-secondary); font-size: 0.9375rem; text-decoration: none; transition: color var(--transition-fast); }
+    .footer-link:hover { color: var(--color-brand); text-decoration: none; }
+
+    .footer-bottom { padding-top: var(--space-8); border-top: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4); }
+    .footer-copyright { color: var(--color-text-tertiary); font-size: 0.875rem; }
+    .footer-social { display: flex; gap: var(--space-3); }
+    .footer-social a { width: 40px; height: 40px; border-radius: var(--radius-full); background-color: var(--color-surface); border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center; color: var(--color-text-secondary); transition: all var(--transition-fast); }
+    .footer-social a:hover { background-color: var(--color-brand); border-color: var(--color-brand); color: white; text-decoration: none; }
+
+    /* Scroll to Top */
+    .scroll-top {
+      position: fixed;
+      bottom: var(--space-6);
+      left: var(--space-6);
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-full);
+      background-color: var(--color-brand);
+      color: white;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all var(--transition-base);
+      z-index: var(--z-sticky);
+    }
+    .scroll-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .scroll-top:hover { background-color: var(--color-brand-hover); transform: translateY(-2px); }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .animate-fade-in-up { animation: fadeInUp 0.6s ease forwards; }
+    .animate-fade-in { animation: fadeIn 0.5s ease forwards; }
+    .animate-slide-in-right { animation: slideInRight 0.5s ease forwards; }
+
+    .delay-1 { animation-delay: 0.1s; opacity: 0; }
+    .delay-2 { animation-delay: 0.2s; opacity: 0; }
+    .delay-3 { animation-delay: 0.3s; opacity: 0; }
+    .delay-4 { animation-delay: 0.4s; opacity: 0; }
+    .delay-5 { animation-delay: 0.5s; opacity: 0; }
+    .delay-6 { animation-delay: 0.6s; opacity: 0; }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .nav, .hero-actions, .footer, .scroll-top, .docs-sidebar { display: none !important; }
+      .hero { padding: var(--space-8) 0; border-bottom: none; }
+      .section { padding: var(--space-8) 0; }
+      .docs-layout { grid-template-columns: 1fr; }
+      .docs-content article { border: none; padding: 0; box-shadow: none; }
+      body { font-size: 12pt; line-height: 1.6; }
+      a { text-decoration: none; color: inherit; }
+      a[href]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #666; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Navigation ===== -->
+  <nav class="nav" role="navigation" aria-label="منوی اصلی">
+    <div class="container nav-inner">
+      <a href="#" class="nav-brand" aria-label="سیلی - صفحه اصلی">
+        <span class="nav-brand-icon" aria-hidden="true">س</span>
+        <span>سیلی</span>
+      </a>
+      <div class="nav-links" role="menubar">
+        <a href="#features" class="nav-link" role="menuitem">امکانات</a>
+        <a href="#services" class="nav-link" role="menuitem">سرویس‌ها</a>
+        <a href="#getting-started" class="nav-link" role="menuitem">شروع کار</a>
+        <a href="#docs" class="nav-link" role="menuitem">مستندات</a>
+        <a href="#api" class="nav-link" role="menuitem">API</a>
+        <a href="#faq" class="nav-link" role="menuitem">سوالات متداول</a>
+      </div>
+      <div class="nav-actions">
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" aria-label="گیت‌هاب">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        </a>
+        <button class="btn btn-primary btn-sm">شروع رایگان</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Hero Section ===== -->
+  <header class="hero" role="banner">
+    <div class="container">
+      <span class="hero-badge animate-fade-in-up">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        نسخه ۲.۰ منتشر شد — پایدارتر، سریع‌تر، امن‌تر
+      </span>
+      <h1 class="animate-fade-in-up delay-1">پلتفرم هوشمند امنیت و تست نفوذ<br><span style="color: var(--color-brand);">سیلی (Sylvie)</span></h1>
+      <p class="animate-fade-in-up delay-2">یک اکوسیستم کامل برای مدیریت سطح حمله، تست نفوذ خودکار، ارزیابی آسیب‌پذیری و گزارش‌گیری حرفه‌ای — ساخته شده برای تیم‌های امنیتی مدرن.</p>
+      <div class="hero-actions animate-fade-in-up delay-3">
+        <a href="#getting-started" class="btn btn-primary btn-lg">شروع سریع</a>
+        <a href="#docs" class="btn btn-secondary btn-lg">مطالعه مستندات</a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-outline btn-lg">مشاهده روی گیت‌هاب</a>
+      </div>
+      <div class="flex justify-center gap-6 animate-fade-in-up delay-4" style="margin-top: var(--space-10); color: var(--color-text-tertiary); font-size: 0.9375rem;">
+        <span><strong>۱۰+</strong> میکروسرویس فعال</span>
+        <span><strong>۹۹.۹٪</strong> آپ‌تایم</span>
+        <span><strong>متعدد</strong> ابزار امنیتی</span>
+        <span><strong>RTL</strong> پشتیبانی کامل فارسی</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Features Section ===== -->
+  <section id="features" class="section" aria-labelledby="features-title">
+    <div class="container">
+      <header class="text-center" style="max-width: 700px; margin: 0 auto var(--space-16);">
+        <h2 id="features-title" class="animate-fade-in-up">امکانات کلیدی</h2>
+        <p class="animate-fade-in-up delay-1">سیلی مجموعه‌ای کامل از ابزارها و سرویس‌ها را برای مدیریت چرخه حیات امنیت ارائه می‌دهد</p>
+      </header>
+
+      <div class="grid grid-3">
+        <!-- Feature 1 -->
+        <article class="card feature-card animate-fade-in-up delay-1">
+          <div class="feature-icon primary" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3 class="card-title">ارکیترکچر میکروسرویس</h3>
+          <p class="card-description">۱۰ سرویس مستقل (Gateway، NLU، Orchestrator، Scope-Guard، Approval، Audit، Report، Cell-Supervisor، Lab-Orchestrator، Sylvie-MCP) که به‌صورت جداگانه مقیاس‌پذیر و قابل استقرار هستند.</p>
+        </article>
+
+        <!-- Feature 2 -->
+        <article class="card feature-card animate-fade-in-up delay-2">
+          <div class="feature-icon success" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          </div>
+          <h3 class="card-title">پروکسی هوشمند Gateway</h3>
+          <p class="card-description">لایه پروکسی یکپارچه با مسیریابیynamic، احراز هویت متمرکز، Rate Limiting، و Health Check برای همه سرویس‌های زیرین. نقاط پایانی یکپارچه در پورت ۸۰۰۰.</p>
+        </article>
+
+        <!-- Feature 3 -->
+        <article class="card feature-card animate-fade-in-up delay-3">
+          <div class="feature-icon warning" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <h3 class="card-title">Scope Guard پیشرفته</h3>
+          <p class="card-description">کنترل سطح شبکه با پشتیبانی از CIDR، لیست مجاز/ممنوع، حداکثر اندازه زیرشبکه (پیش‌فرض /24)، و تأیید خودکار هدف‌ها قبل از اجرا.</p>
+        </article>
+
+        <!-- Feature 4 -->
+        <article class="card feature-card animate-fade-in-up delay-4">
+          <div class="feature-icon info" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <h3 class="card-title">موتور NLU فارسی</h3>
+          <p class="card-description">پردازش زبان طبیعی با پشتیبانی از engagement_id، استخراج موجودیت‌های امنیتی، تشخیص نیت، و تبدیل دستورات متنی به اکشن‌های قابل اجرا.</p>
+        </article>
+
+        <!-- Feature 5 -->
+        <article class="card feature-card animate-fade-in-up delay-5">
+          <div class="feature-icon purple" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          </div>
+          <h3 class="card-title">ابزارهای تست نفوذ (MCP)</h3>
+          <p class="card-description">کانتینر Sylvie-MCP با ابزارهای nmap، nuclei، hydra، sqlmap، testssl.sh از پیش نصب‌شده، قابل اجرا از طریق API یا خط فرمان.</p>
+        </article>
+
+        <!-- Feature 6 -->
+        <article class="card feature-card animate-fade-in-up delay-6">
+          <div class="feature-icon primary" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <h3 class="card-title">گزارش‌گیری و MinIO</h3>
+          <p class="card-description">تولید گزارش‌های PDF/HTML، آپلود خودکار به MinIO، لینک‌های دانلود امضاشده، و مدیریت متادیتای کامل گزارش‌ها.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Services Overview ===== -->
+  <section id="services" class="section" style="background-color: var(--color-bg-alt);" aria-labelledby="services-title">
+    <div class="container">
+      <header class="text-center" style="max-width: 700px; margin: 0 auto var(--space-16);">
+        <h2 id="services-title">معماری سرویس‌ها</h2>
+        <p>هر سرویس وظیفه‌ای مشخص دارد و از طریق Gateway در پورت ۸۰۰۰ قابل دسترسی است</p>
+      </header>
+
+      <div class="grid grid-4">
+        <article class="card">
+          <div class="card-header">
+            <div class="flex justify-between items-center">
+              <h3 class="card-title">Gateway</h3>
+              <span class="badge badge-primary">پورت ۸۰۰۰</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-description" style="margin-bottom: var(--space-4);">لایه ورودی یکپارچه، پروکسی، احراز هویت، Rate Limiting</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="badge badge-neutral">Proxy</span>
+              <span class="badge badge-neutral">Auth</span>
+              <span class="badge badge-neutral">Health</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="flex justify-between items-center">
+              <h3 class="card-title">NLU</h3>
+              <span class="badge badge-success">پورت ۸۰۰۱</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-description" style="margin-bottom: var(--space-4);">پردازش زبان طبیعی فارسی، استخراج موجودیت، تشخیص نیت</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="badge badge-neutral">Parse</span>
+              <span class="badge badge-neutral">Entities</span>
+              <span class="badge badge-neutral">Intents</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="flex justify-between items-center">
+              <h3 class="card-title">Orchestrator</h3>
+              <span class="badge badge-info">پورت ۸۰۰۲</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-description" style="margin-bottom: var(--space-4);">مدیریت تسک‌ها، کوئری مختبر، اجرای کارهای پیش‌تعریف‌شده</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="badge badge-neutral">Tasks</span>
+              <span class="badge badge-neutral">Labs</span>
+              <span class="badge badge-neutral">Cells</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="flex justify-between items-center">
+              <h3 class="card-title">Scope Guard</h3>
+              <span class="badge badge-warning">پورت ۸۰۰۳</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-description" style="margin-bottom: var(--space-4);">اعتبارسنجی هدف، کنترل CIDR، لیست‌های مجاز/ممنوع</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="badge badge-neutral">Check</span>
+              <span class="badge badge-neutral">CIDR</span>
+              <span class="badge badge-neutral">Policy</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="flex justify-between items-center">
+              <h3 class="card-title">Approval</h3>
+              <span class="badge badge-primary">پورت ۸۰۰۴</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-description" style="margin-bottom: var(--space-4);">درخواست/تأیید اجرا، سیاست‌های تایید، انقضای خودکار</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="badge badge-neutral">Request</span>
+              <span class="badge badge-neutral">Verify</span>
+              <span class="badge badge-neutral">Policy</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="flex justify-between items-center">
+              <h3 class="card-title">Audit</h3>
+              <span class="badge badge-success">پورت ۸۰۰۵</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-description" style="margin-bottom: var(--space-4);">لاگ‌گذاری رویدادها، جستجوی لاگ، نگهداری امن</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="badge badge-neutral">Log</span>
+              <span class="badge badge-neutral">Search</span>
+              <span class="badge badge-neutral">Retention</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="flex justify-between items-center">
+              <h3 class="card-title">Report</h3>
+              <span class="badge badge-info">پورت ۸۰۰۶</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-description" style="margin-bottom: var(--space-4);">تولید گزارش، MinIO Storage، لینک‌های دانلود امضاشده</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="badge badge-neutral">Generate</span>
+              <span class="badge badge-neutral">Storage</span>
+              <span class="badge badge-neutral">Download</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="flex justify-between items-center">
+              <h3 class="card-title">Sylvie-MCP</h3>
+              <span class="badge badge-warning">پورت ۸۰۰۸</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-description" style="margin-bottom: var(--space-4);">ابزارهای تست نفوذ: nmap، nuclei، hydra، sqlmap، testssl</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="badge badge-neutral">nmap</span>
+              <span class="badge badge-neutral">nuclei</span>
+              <span class="badge badge-neutral">hydra</span>
+              <span class="badge badge-neutral">sqlmap</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Architecture Diagram Placeholder -->
+      <div style="margin-top: var(--space-16);">
+        <div class="card" style="padding: var(--space-12); text-align: center; background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-bg-alt) 100%);">
+          <h3 style="margin-bottom: var(--space-4);">نمای معماری کلی</h3>
+          <p style="color: var(--color-text-secondary); margin-bottom: var(--space-6); max-width: 600px; margin-left: auto; margin-right: auto;">تمام ترافیک از Gateway (پورت ۸۰۰۰) عبور می‌کند و به سرویس‌های زیرین مسیریابی می‌شود. هر سرویس Health Check مستقل دارد.</p>
+          <div style="font-family: var(--font-mono); font-size: 0.875rem; color: var(--color-text-tertiary); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); text-align: left; direction: ltr; overflow-x: auto;">
+<pre style="margin: 0; background: none; border: none; padding: 0;"><code>┌─────────────────────────────────────────────────────────────┐
+│                      Client Request                            │
+└─────────────────────────┬─────────────────────────────────────┘
+                          ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    Gateway :8000                              │
+│  ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌────────┐ │
+│  │  Auth   │ │ Rate    │ │ Proxy   │ │ Health  │ │ Log    │ │
+│  │         │ │ Limit   │ │ Router  │ │ Check   │ │        │ │
+│  └─────────┘ └─────────┘ └─────────┘ └─────────┘ └────────┘ │
+└─────────────────────────┬─────────────────────────────────────┘
+                          ▼
+        ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐
+        ▼         ▼         ▼         ▼         ▼         ▼         ▼
+      NLU      Orch.    Scope    Approval   Audit    Report   MCP
+     :8001     :8002    :8003    :8004      :8005    :8006    :8008
+        │         │         │         │         │         │         │
+        └─────────┴─────────┴─────────┴─────────┴─────────┴─────────┘
+                          ▼
+              ┌───────────────────────┐
+              │  Shared Infrastructure │
+              │  Postgres • Redis      │
+              │  MinIO • RabbitMQ      │
+              └───────────────────────┘</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Getting Started ===== -->
+  <section id="getting-started" class="section" aria-labelledby="getting-started-title">
+    <div class="container">
+      <header class="text-center" style="max-width: 700px; margin: 0 auto var(--space-16);">
+        <h2 id="getting-started-title">شروع سریع</h2>
+        <p>از نصب تا اولین تست نفوذ در کمتر از ۱۰ دقیقه</p>
+      </header>
+
+      <div class="grid grid-2" style="max-width: 1000px; margin: 0 auto;">
+        <!-- Step 1 -->
+        <article class="step-card animate-slide-in-right delay-1">
+          <span class="step-number">۱</span>
+          <h3 class="card-title">پیش‌نیازها</h3>
+          <p class="card-description">مطمئن شوید Docker و Docker Compose نصب شده‌اند:</p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang">bash</span><button class="copy-btn" data-code="docker --version && docker compose version">کپی</button></div>
+            <pre><code>docker --version
+docker compose version</code></pre>
+          </div>
+          <p class="card-description" style="margin-top: var(--space-4);">نیاز به حداقل ۴ گیگابایت رم و ۱۰ گیگابایت فضای دیسک آزاد دارید.</p>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="step-card animate-slide-in-right delay-2">
+          <span class="step-number">۲</span>
+          <h3 class="card-title">کلون و پیکربندی</h3>
+          <p class="card-description">مخزن را کلون کرده و متغیرهای محیطی را تنظیم کنید:</p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang">bash</span><button class="copy-btn" data-code="git clone https://github.com/your-org/sylvie.git
+cd sylvie
+cp .env.example .env
+# ویرایش .env با مقادیر واقعی">کپی</button></div>
+            <pre><code>git clone https://github.com/your-org/sylvie.git
+cd sylvie
+cp .env.example .env
+# ویرایش .env با مقادیر واقعی</code></pre>
+          </div>
+        </article>
+
+        <!-- Step 3 -->
+        <article class="step-card animate-slide-in-right delay-3">
+          <span class="step-number">۳</span>
+          <h3 class="card-title">ساخت و اجرا</h3>
+          <p class="card-description">سرویس‌ها را با Docker Compose بسازید و اجرا کنید:</p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang">bash</span><button class="copy-btn" data-code="cd deploy/docker
+docker compose -f docker-compose.yml build --no-cache
+docker compose -f docker-compose.yml up -d">کپی</button></div>
+            <pre><code>cd deploy/docker
+docker compose -f docker-compose.yml build --no-cache
+docker compose -f docker-compose.yml up -d</code></pre>
+          </div>
+        </article>
+
+        <!-- Step 4 -->
+        <article class="step-card animate-slide-in-right delay-4">
+          <span class="step-number">۴</span>
+          <h3 class="card-title">بررسی سلامت</h3>
+          <p class="card-description">اطمینان حاصل کنید همه سرویس‌ها سالم هستند:</p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang">bash</span><button class="copy-btn" data-code="curl http://16.192.57.145:8000/v1/gateway/health
+curl http://16.192.57.145:8000/v1/nlu/health
+curl http://16.192.57.145:8000/v1/mcp/health">کپی</button></div>
+            <pre><code>curl http://16.192.57.145:8000/v1/gateway/health
+curl http://16.192.57.145:8000/v1/nlu/health
+curl http://16.192.57.145:8000/v1/mcp/health</code></pre>
+          </div>
+        </article>
+
+        <!-- Step 5 -->
+        <article class="step-card animate-slide-in-right delay-5">
+          <span class="step-number">۵</span>
+          <h3 class="card-title">اولین تست</h3>
+          <p class="card-description">یک تست ساده NLU اجرا کنید:</p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang">bash</span><button class="copy-btn" data-code="curl -X POST http://16.192.57.145:8000/v1/nlu/v1/parse \
+  -H \"Content-Type: application/json\" \
+  -d '{\"text\": \"اسکن پورت ۸۰ روی ۱۹۲.۱۶۸.۱.۱\", \"engagement_id\": \"test-001\"}'">کپی</button></div>
+            <pre><code>curl -X POST http://16.192.57.145:8000/v1/nlu/v1/parse \
+  -H "Content-Type: application/json" \
+  -d '{"text": "اسکن پورت ۸۰ روی ۱۹۲.۱۶۸.۱.۱", "engagement_id": "test-001"}'</code></pre>
+          </div>
+        </article>
+
+        <!-- Step 6 -->
+        <article class="step-card animate-slide-in-right delay-6">
+          <span class="step-number">۶</span>
+          <h3 class="card-title">مشاهده مستندات API</h3>
+          <p class="card-description">Swagger UI در آدرس زیر در دسترس است:</p>
+          <div class="flex gap-3" style="margin-top: var(--space-4);">
+            <a href="http://16.192.57.145:8000/docs" target="_blank" rel="noopener" class="btn btn-primary">مستندات Gateway</a>
+            <a href="http://16.192.57.145:8001/docs" target="_blank" rel="noopener" class="btn btn-secondary">مستندات NLU</a>
+            <a href="http://16.192.57.145:8008/docs" target="_blank" rel="noopener" class="btn btn-secondary">مستندات MCP</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Documentation ===== -->
+  <section id="docs" class="section" style="background-color: var(--color-bg-alt);" aria-labelledby="docs-title">
+    <div class="container">
+      <header class="text-center" style="max-width: 700px; margin: 0 auto var(--space-12);">
+        <h2 id="docs-title">مستندات کامل</h2>
+        <p>راهنماهای دقیق برای توسعه‌دهندگان و مدیران امنیت</p>
+      </header>
+
+      <div class="docs-layout">
+        <!-- Sidebar -->
+        <aside class="docs-sidebar" aria-label="منوی مستندات">
+          <nav class="docs-nav" aria-label="فصل‌های مستندات">
+            <div class="docs-nav-section">
+              <span class="docs-nav-title">شروع کار</span>
+              <a href="#gs-install" class="docs-nav-link">نصب و راه‌اندازی</a>
+              <a href="#gs-config" class="docs-nav-link">پیکربندی محیط</a>
+              <a href="#gs-first-test" class="docs-nav-link">اولین تست</a>
+            </div>
+            <div class="docs-nav-section">
+              <span class="docs-nav-title">معماری و مفاهیم</span>
+              <a href="#arch-overview" class="docs-nav-link">نمای کلی معماری</a>
+              <a href="#arch-services" class="docs-nav-link">سرویس‌ها و وظایف</a>
+              <a href="#arch-data-flow" class="docs-nav-link">جریان داده</a>
+              <a href="#arch-security" class="docs-nav-link">مدل امنیتی</a>
+            </div>
+            <div class="docs-nav-section">
+              <span class="docs-nav-title">سرویس‌های اصلی</span>
+              <a href="#svc-gateway" class="docs-nav-link">Gateway Proxy</a>
+              <a href="#svc-nlu" class="docs-nav-link">NLU Engine</a>
+              <a href="#svc-orchestrator" class="docs-nav-link">Orchestrator</a>
+              <a href="#svc-scope" class="docs-nav-link">Scope Guard</a>
+              <a href="#svc-approval" class="docs-nav-link">Approval</a>
+              <a href="#svc-audit" class="docs-nav-link">Audit Log</a>
+              <a href="#svc-report" class="docs-nav-link">Report Generator</a>
+              <a href="#svc-mcp" class="docs-nav-link">Sylvie-MCP</a>
+            </div>
+            <div class="docs-nav-section">
+              <span class="docs-nav-title">راهنماهای عملیاتی</span>
+              <a href="#op-deployment" class="docs-nav-link">استقرار در پروداکشن</a>
+              <a href="#op-monitoring" class="docs-nav-link">مانیتورینگ و لاگ‌ها</a>
+              <a href="#op-backup" class="docs-nav-link">بکاپ و بازیابی</a>
+              <a href="#op-scaling" class="docs-nav-link">مقیاس‌پذیری</a>
+              <a href="#op-troubleshooting" class="docs-nav-link">عیب‌یابی رایج</a>
+            </div>
+            <div class="docs-nav-section">
+              <span class="docs-nav-title">مرجع API</span>
+              <a href="#api-gateway" class="docs-nav-link">Gateway API</a>
+              <a href="#api-nlu" class="docs-nav-link">NLU API</a>
+              <a href="#api-mcp" class="docs-nav-link">MCP API</a>
+              <a href="#api-webhooks" class="docs-nav-link">Webhooks</a>
+            </div>
+          </nav>
+        </aside>
+
+        <!-- Content -->
+        <main class="docs-content" role="main">
+          <article>
+            <section id="gs-install">
+              <h2>نصب و راه‌اندازی</h2>
+              <p>سیلی به‌صورت مجموعه‌ای از کانتینرهای Docker توزیع می‌شود. روش پیشنهادی استفاده از <code>docker-compose</code> در دایرکتوری <code>deploy/docker/</code> است.</p>
+
+              <h3>پیش‌نیازهای سیستم</h3>
+              <ul>
+                <li><strong>Docker Engine</strong> ۲۴.۰+ و <strong>Docker Compose</strong> v2+</li>
+                <li><strong>CPU</strong>: حداقل ۲ هسته (پیشنهاد: ۴+)</li>
+                <li><strong>RAM</strong>: حداقل ۴ گیگابایت (پیشنهاد: ۸+ گیگابایت)</li>
+                <li><strong>Disk</strong>: حداقل ۱۵ گیگابایت فضای آزاد</li>
+                <li><strong>OS</strong>: Linux (Ubuntu 22.04+, Debian 12+, RHEL 9+) یا macOS/Windows با Docker Desktop</li>
+              </ul>
+
+              <h3>متغیرهای محیطی ضروری</h3>
+              <p>فایل <code>.env</code> را از نمونه کپی کرده و مقادیر زیر را تنظیم کنید:</p>
+              <div class="code-block">
+                <div class="code-block-header"><span class="lang">bash</span><button class="copy-btn" data-code="# Database
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=sylvie
+POSTGRES_USER=sylvie
+POSTGRES_PASSWORD=your_secure_password
+
+# Redis
+REDIS_HOST=redis
+REDIS_PORT=6379
+
+# MinIO
+MINIO_ENDPOINT=http://minio:9000
+MINIO_ACCESS_KEY=your_access_key
+MINIO_SECRET_KEY=your_secret_key
+MINIO_BUCKET=sylvie-reports
+
+# Security
+JWT_SECRET=your_jwt_secret_32_chars_min
+API_KEY_SALT=your_api_key_salt
+
+# External
+HERMES_API_KEY=your_hermes_key
+NINE_ROUTER_URL=http://9router:20128/v1">کپی</button></div>
+                <pre><code># Database
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=sylvie
+POSTGRES_USER=sylvie
+POSTGRES_PASSWORD=your_secure_password
+
+# Redis
+REDIS_HOST=redis
+REDIS_PORT=6379
+
+# MinIO
+MINIO_ENDPOINT=http://minio:9000
+MINIO_ACCESS_KEY=your_access_key
+MINIO_SECRET_KEY=your_secret_key
+MINIO_BUCKET=sylvie-reports
+
+# Security
+JWT_SECRET=your_jwt_secret_32_chars_min
+API_KEY_SALT=your_api_key_salt
+
+# External
+HERMES_API_KEY=your_hermes_key
+NINE_ROUTER_URL=http://9router:20128/v1</code></pre>
+              </div>
+            </section>
+
+            <section id="gs-config">
+              <h2>پیکربندی محیط</h2>
+              <p>پس از تنظیم متغیرهای محیطی، فایل <code>docker-compose.yml</code> را بررسی کنید. نکات مهم:</p>
+
+              <h3>پورت‌های پیش‌فرض</h3>
+              <table>
+                <thead><tr><th>سرویس</th><th>پورت داخلی</th><th>پورت میزبان</th><th>توضیح</th></tr></thead>
+                <tbody>
+                  <tr><td>Gateway</td><td>8000</td><td>8000</td><td>نقطه ورودی اصلی (پروکسی)</td></tr>
+                  <tr><td>NLU</td><td>8000</td><td>8001</td><td>پردازش زبان طبیعی</td></tr>
+                  <tr><td>Orchestrator</td><td>8000</td><td>8002</td><td>مدیریت تسک‌ها</td></tr>
+                  <tr><td>Scope Guard</td><td>8000</td><td>8003</td><td>اعتبارسنجی هدف</td></tr>
+                  <tr><td>Approval</td><td>8000</td><td>8004</td><td>مدیریت تأیید</td></tr>
+                  <tr><td>Audit</td><td>8000</td><td>8005</td><td>لاگ‌گذاری</td></tr>
+                  <tr><td>Report</td><td>8000</td><td>8006</td><td>تولید گزارش</td></tr>
+                  <tr><td>Cell Supervisor</td><td>8000</td><td>8007</td><td>مدیریت سلول‌ها</td></tr>
+                  <tr><td>Sylvie-MCP</td><td>8000</td><td>8008</td><td>ابزارهای تست نفوذ</td></tr>
+                  <tr><td>Lab Orchestrator</td><td>8000</td><td>8009</td><td>مختبرهای تست</td></tr>
+                  <tr><td>PostgreSQL</td><td>5432</td><td>5432</td><td>دیتابیس اصلی</td></tr>
+                  <tr><td>Redis</td><td>6379</td><td>6379</td><td>کش و صف‌ها</td></tr>
+                  <tr><td>MinIO</td><td>9000</td><td>9000</td><td>Object Storage</td></tr>
+                  <tr><td>RabbitMQ</td><td>5672</td><td>5672</td><td>Message Broker</td></tr>
+                </tbody>
+              </table>
+
+              <h3>حالت‌های استقرار</h3>
+              <div class="grid grid-2" style="margin-top: var(--space-4);">
+                <div class="card" style="padding: var(--space-4);">
+                  <h4 style="margin-bottom: var(--space-2);">Development</h4>
+                  <ul style="font-size: 0.875rem; padding-right: var(--space-4);">
+                    <li><code>docker compose up -d</code></li>
+                    <li>لاگ‌ها در کنسول قابل مشاهده</li>
+                    <li>Hot-reload برای کد (با bind mount)</li>
+                  </ul>
+                </div>
+                <div class="card" style="padding: var(--space-4);">
+                  <h4 style="margin-bottom: var(--space-2);">Production</h4>
+                  <ul style="font-size: 0.875rem; padding-right: var(--space-4);">
+                    <li><code>docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d</code></li>
+                    <li>لاگ‌گذاری در فایل/سیستم لاگ</li>
+                    <li>Healthcheck و Restart Policy فعال</li>
+                    <li>TLS Termination در Reverse Proxy</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section id="gs-first-test">
+              <h2>اولین تست امنیتی</h2>
+              <p>پس از بالا آمدن تمام سرویس‌ها (بررسی با <code>docker compose ps</code>)، می‌توانید اولین تست را اجرا کنید.</p>
+
+              <h3>۱. تست NLU (پردازش زبان طبیعی)</h3>
+              <div class="code-block">
+                <div class="code-block-header"><span class="lang">bash</span><button class="copy-btn" data-code="curl -X POST http://localhost:8000/v1/nlu/v1/parse \
+  -H \"Content-Type: application/json\" \
+  -d '{\"text\": \"اسکن همه پورت‌های ۱۹۲.۱۶۸.۱.۱ تا ۱۹۲.۱۶۸.۱.۲۵۵\", \"engagement_id\": \"eng-001\"}'">کپی</button></div>
+                <pre><code>curl -X POST http://localhost:8000/v1/nlu/v1/parse \
+  -H "Content-Type: application/json" \
+  -d '{"text": "اسکن همه پورت‌های ۱۹۲.۱۶۸.۱.۱ تا ۱۹۲.۱۶۸.۱.۲۵۵", "engagement_id": "eng-001"}'</code></pre>
+              </div>
+              <p><strong>پاسخ نمونه:</strong></p>
+              <div class="code-block">
+                <div class="code-block-header"><span class="lang">json</span><button class="copy-btn" data-code="{...}">کپی</button></div>
+                <pre><code>{
+  "engagement_id": "eng-001",
+  "intent": "port_scan",
+  "entities": {
+    "targets": ["192.168.1.1/24"],
+    "ports": "all",
+    "scan_type": "tcp_syn"
+  },
+  "confidence": 0.94,
+  "suggested_actions": [
+    {"service": "orchestrator", "action": "create_task", "params": {...}}
+  ]
+}</code></pre>
+              </div>
+
+              <h3>۲. بررسی Scope Guard</h3>
+              <div class="code-block">
+                <div class="code-block-header"><span class="lang">bash</span><button class="copy-btn" data-code="curl -X POST http://localhost:8000/v1/scope-guard/v1/check \
+  -H \"Content-Type: application/json\" \
+  -d '{\"targets\": [\"192.168.1.0/24\"], \"engagement_id\": \"eng-001\"}'">کپی</button></div>
+                <pre><code>curl -X POST http://localhost:8000/v1/scope-guard/v1/check \
+  -H "Content-Type: application/json" \
+  -d '{"targets": ["192.168.1.0/24"], "engagement_id": "eng-001"}'</code></pre>
+              </div>
+
+              <h3>۳. ایجاد تسک در Orchestrator</h3>
+              <div class="code-block">
+                <div class="code-block-header"><span class="lang">bash</span><button class="copy-btn" data-code="curl -X POST http://localhost:8000/v1/lab-orchestrator/v1/tasks \
+  -H \"Content-Type: application/json\" \
+  -d '{\"engagement_id\": \"eng-001\", \"task_type\": \"port_scan\", \"targets\": [\"192.168.1.0/24\"]}'">کپی</button></div>
+                <pre><code>curl -X POST http://localhost:8000/v1/lab-orchestrator/v1/tasks \
+  -H "Content-Type: application/json" \
+  -d '{"engagement_id": "eng-001", "task_type": "port_scan", "targets": ["192.168.1.0/24"]}'</code></pre>
+              </div>
+
+              <h3>۴. اجرای ابزار MCP (nmap)</h3>
+              <div class="code-block">
+                <div class="code-block-header"><span class="lang">bash</span><button class="copy-btn" data-code="curl -X POST http://localhost:8000/v1/mcp/v1/nmap/scan \
+  -H \"Content-Type: application/json\" \
+  -d '{\"targets\": [\"192.168.1.1\"], \"ports\": \"80,443,8080\", \"arguments\": \"-sS -T4\"}'">کپی</button></div>
+                <pre><code>curl -X POST http://localhost:8000/v1/mcp/v1/nmap/scan \
+  -H "Content-Type: application/json" \
+  -d '{"targets": ["192.168.1.1"], "ports": "80,443,8080", "arguments": "-sS -T4"}'</code></pre>
+              </div>
+            </section>
+
+            <section id="arch-overview">
+              <h2>نمای کلی معماری</h2>
+              <p>سیلی بر پایه معماری میکروسرویس‌های رویدادگرا (Event-Driven) ساخته شده است. تمام ارتباطات از طریق Gateway (پورت ۸۰۰۰) و Message Broker (RabbitMQ) انجام می‌شود.</p>
+
+              <h3>اصل‌های طراحی</h3>
+              <ul>
+                <li><strong>جداسازی دغدغه‌ها:</strong> هر سرویس مسئولیت واحدی دارد</li>
+                <li><strong>استقلال استقرار:</strong> سرویس‌ها به‌صورت جداگانه Deploy می‌شوند</li>
+                <li><strong>مقاومت در برابر خطا:</strong> Circuit Breaker، Retry، Dead Letter Queue</li>
+                <li><strong>قابل مشاهده:</strong> Health Check، Metrics، Distributed Tracing، Structured Logging</li>
+                <li><strong>امنیت پیش‌فرض:</strong> mTLS بین سرویس‌ها، JWT برای API، RBAC برای دسترسی</li>
+              </ul>
+
+              <h3>لایه‌های معماری</h3>
+              <div class="grid grid-2" style="margin-top: var(--space-4);">
+                <div class="card" style="padding: var(--space-5);">
+                  <h4 style="margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);"><span style="font-size: 1.5rem;">🌐</span> لایه presentación (Gateway)</h4>
+                  <p style="font-size: 0.9375rem;">ورودی واحد، احراز هویت، Rate Limiting، Routing، SSL Termination</p>
+                </div>
+                <div class="card" style="padding: var(--space-5);">
+                  <h4 style="margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);"><span style="font-size: 1.5rem;">🧠</span> لایه منطق (Core Services)</h4>
+                  <p style="font-size: 0.9375rem;">NLU، Orchestrator، Scope Guard، Approval، Audit، Report</p>
+                </div>
+                <div class="card" style="padding: var(--space-5);">
+                  <h4 style="margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);"><span style="font-size: 1.5rem;">🔧</span> لایه اجرا (Execution)</h4>
+                  <p style="font-size: 0.9375rem;">Sylvie-MCP، Cell Supervisor، Lab Orchestrator</p>
+                </div>
+                <div class="card" style="padding: var(--space-5);">
+                  <h4 style="margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);"><span style="font-size: 1.5rem;">💾</span> لایه داده (Infrastructure)</h4>
+                  <p style="font-size: 0.9375rem;">PostgreSQL، Redis، MinIO، RabbitMQ، 9router</p>
+                </div>
+              </div>
+            </section>
+
+            <section id="svc-mcp">
+              <h2>Sylvie-MCP — ابزارهای تست نفوذ</h2>
+              <p>سرویس Sylvie-MCP یک کانتینر تخصصی است که ابزارهای استاندارد صنعت تست نفوذ را در یک محیط یکپارچه و قابل فراخوانی از طریق API فراهم می‌کند.</p>
+
+              <h3>ابزارهای موجود</h3>
+              <table>
+                <thead><tr><th>ابزار</th><th>ورژن</th><th>کاربرد</th><th>Endpoint API</th></tr></thead>
+                <tbody>
+                  <tr><td>nmap</td><td>7.95</td><td>اسکن پورت، کشف میزبان، تشخیص سرویس/OS</td><td><code>POST /v1/mcp/v1/nmap/scan</code></td></tr>
+                  <tr><td>nuclei</td><td>3.2.0</td><td>اسکن آسیب‌پذیری بر اساس قالب‌ها</td><td><code>POST /v1/mcp/v1/nuclei/scan</code></td></tr>
+                  <tr><td>hydra</td><td>9.5</td><td>حمله Brute-force به سرویس‌های احراز هویت</td><td><code>POST /v1/mcp/v1/hydra/attack</code></td></tr>
+                  <tr><td>sqlmap</td><td>1.9.6</td><td>تشخیص و استغلال SQL Injection</td><td><code>POST /v1/mcp/v1/sqlmap/scan</code></td></tr>
+                  <tr><td>testssl.sh</td><td>3.1</td><td>بررسی تنظیمات TLS/SSL</td><td><code>POST /v1/mcp/v1/testssl/scan</code></td></tr>
+                </tbody>
+              </table>
+
+              <h3>مثال: اسکن nuclei</h3>
+              <div class="code-block">
+                <div class="code-block-header"><span class="lang">bash</span><button class="copy-btn" data-code="curl -X POST http://localhost:8000/v1/mcp/v1/nuclei/scan \
+  -H \"Content-Type: application/json\" \
+  -d '{\"targets\": [\"https://example.com\"], \"templates\": [\"cves/\", \"vulnerabilities/\"], \"severity\": [\"critical\", \"high\"]}'">کپی</button></div>
+                <pre><code>curl -X POST http://localhost:8000/v1/mcp/v1/nuclei/scan \
+  -H "Content-Type: application/json" \
+  -d '{"targets": ["https://example.com"], "templates": ["cves/", "vulnerabilities/"], "severity": ["critical", "high"]}'</code></pre>
+              </div>
+
+              <h3>نکات امنیتی</h3>
+              <ul>
+                <li>تمام ابزارها در کانتینر ایزوله اجرا می‌شوند (Non-root user)</li>
+                <li>خروجی‌ها قبل از برگرداندن Sanitize می‌شوند</li>
+                <li>Timeout پیش‌فرض ۳۰۰ ثانیه (قابل تنظیم)</li>
+                <li>Rate Limiting در Gateway برای جلوگیری از سوءاستفاده</li>
+                <li>لاگ تمام دستورات در Audit Service ثبت می‌شود</li>
+              </ul>
+            </section>
+
+            <section id="op-troubleshooting">
+              <h2>عیب‌یابی رایج</h2>
+
+              <div class="accordion">
+                <div class="accordion-item">
+                  <button class="accordion-trigger" aria-expanded="false" aria-controls="ts-1">
+                    <span>سرویس‌ها بالا نمی‌آیند (Exit Code 137/139)</span>
+                    <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="accordion-content" id="ts-1">
+                    <div class="accordion-content-inner">
+                      <p>معمولاً ناشی از کمبود حافظه (OOM Kill) است. بررسی کنید:</p>
+                      <ul>
+                        <li><code>docker stats</code> برای مصرف حافظه</li>
+                        <li>افزایش <code>memory_limit</code> در docker-compose.yml</li>
+                        <li>بررسی لاگ‌ها: <code>docker compose logs <service></code></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <button class="accordion-trigger" aria-expanded="false" aria-controls="ts-2">
+                    <span>خطای اتصال به PostgreSQL / Redis</span>
+                    <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="accordion-content" id="ts-2">
+                    <div class="accordion-content-inner">
+                      <p>مطمئن شوید سرویس‌های وابستگی Healthy شده‌اند:</p>
+                      <ul>
+                        <li><code>docker compose ps</code> — وضعیت Healthy بودن</li>
+                        <li>بررسی <code>depends_on</code> و <code>healthcheck</code> در compose</li>
+                        <li>متغیرهای محیطی POSTGRES_* و REDIS_* در .env</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <button class="accordion-trigger" aria-expanded="false" aria-controls="ts-3">
+                    <span>MinIO: خطای Access Denied یا Bucket Not Found</span>
+                    <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="accordion-content" id="ts-3">
+                    <div class="accordion-content-inner">
+                      <p>باکت پیش‌فرض باید ساخته شود. در MinIO Console (پورت 9001) یا با mc:</p>
+                      <div class="code-block">
+                        <div class="code-block-header"><span class="lang">bash</span><button class="copy-btn" data-code="mc alias set local http://localhost:9000 ACCESS_KEY SECRET_KEY
+mc mb local/sylvie-reports
+mc policy set public local/sylvie-reports">کپی</button></div>
+                        <pre><code>mc alias set local http://localhost:9000 ACCESS_KEY SECRET_KEY
+mc mb local/sylvie-reports
+mc policy set public local/sylvie-reports</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <button class="accordion-trigger" aria-expanded="false" aria-controls="ts-4">
+                    <span>NLU: engagement_id ندارم / خطای 422</span>
+                    <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="accordion-content" id="ts-4">
+                    <div class="accordion-content-inner">
+                      <p>نسخه جدید NLU نیاز به <code>engagement_id</code> در ریشه بدنه درخواست دارد (نه در мета). فرمت صحیح:</p>
+                      <div class="code-block">
+                        <div class="code-block-header"><span class="lang">json</span><button class="copy-btn" data-code="{...}">کپی</button></div>
+                        <pre><code>{
+  "text": "اسکن 192.168.1.1",
+  "engagement_id": "eng-123"
+}</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <button class="accordion-trigger" aria-expanded="false" aria-controls="ts-5">
+                    <span>Gateway: 502 Bad Gateway به سرویس‌های داخلی</span>
+                    <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="accordion-content" id="ts-5">
+                    <div class="accordion-content-inner">
+                      <p>سرویس مقصد احتمالاً Down است یا Health Check Failed:</p>
+                      <ul>
+                        <li><code>curl http://localhost:8000/v1/<service>/health</code></li>
+                        <li>بررسی لاگ Gateway: <code>docker compose logs gateway</code></li>
+                        <li>بررسی شبکه Docker: <code>docker network inspect sylvie_default</code></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </article>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== API Reference ===== -->
+  <section id="api" class="section" aria-labelledby="api-title">
+    <div class="container">
+      <header class="text-center" style="max-width: 700px; margin: 0 auto var(--space-16);">
+        <h2 id="api-title">مرجع API</h2>
+        <p>مستندات کامل نقاط پایانی RESTful برای یکپارچه‌سازی</p>
+      </header>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-body" style="padding: var(--space-6); text-align: center;">
+            <div class="feature-icon primary" style="margin: 0 auto var(--space-4);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            </div>
+            <h3 class="card-title">Gateway API</h3>
+            <p class="card-description">نقطه ورودی واحد برای تمام سرویس‌ها. احراز هویت، مسیریابی، Rate Limiting.</p>
+            <div style="margin-top: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); font-size: 0.875rem; color: var(--color-text-tertiary); font-family: var(--font-mono);">
+              <span>GET  /v1/gateway/health</span>
+              <span>GET  /v1/gateway/routes</span>
+              <span>POST /v1/gateway/auth/token</span>
+            </div>
+            <a href="http://16.192.57.145:8000/docs" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top: var(--space-5); width: 100%;">مشاهده Swagger UI</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body" style="padding: var(--space-6); text-align: center;">
+            <div class="feature-icon success" style="margin: 0 auto var(--space-4);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3 class="card-title">NLU API</h3>
+            <p class="card-description">پردازش زبان طبیعی فارسی، استخراج موجودیت، تشخیص نیت، دسته‌بندی امنیتی.</p>
+            <div style="margin-top: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); font-size: 0.875rem; color: var(--color-text-tertiary); font-family: var(--font-mono);">
+              <span>POST /v1/nlu/v1/parse</span>
+              <span>GET  /v1/nlu/v1/intents</span>
+              <span>GET  /v1/nlu/v1/entities</span>
+              <span>GET  /v1/nlu/health</span>
+            </div>
+            <a href="http://16.192.57.145:8001/docs" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top: var(--space-5); width: 100%;">مشاهده Swagger UI</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body" style="padding: var(--space-6); text-align: center;">
+            <div class="feature-icon warning" style="margin: 0 auto var(--space-4);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 class="card-title">MCP API</h3>
+            <p class="card-description">فراخوانی ابزارهای تست نفوذ: nmap، nuclei، hydra، sqlmap، testssl.</p>
+            <div style="margin-top: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); font-size: 0.875rem; color: var(--color-text-tertiary); font-family: var(--font-mono);">
+              <span>POST /v1/mcp/v1/nmap/scan</span>
+              <span>POST /v1/mcp/v1/nuclei/scan</span>
+              <span>POST /v1/mcp/v1/hydra/attack</span>
+              <span>POST /v1/mcp/v1/sqlmap/scan</span>
+              <span>POST /v1/mcp/v1/testssl/scan</span>
+              <span>GET  /v1/mcp/health</span>
+            </div>
+            <a href="http://16.192.57.145:8008/docs" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top: var(--space-5); width: 100%;">مشاهده Swagger UI</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Auth Section -->
+      <div class="card" style="margin-top: var(--space-8);">
+        <div class="card-header">
+          <h3 class="card-title">احراز هویت API</h3>
+        </div>
+        <div class="card-body">
+          <p>همه endpointهای محافظت‌شده نیاز به توکن JWT در هدر Authorization دارند:</p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang">http</span><button class="copy-btn" data-code="Authorization: Bearer <JWT_TOKEN>">کپی</button></div>
+            <pre><code>Authorization: Bearer <JWT_TOKEN></code></pre>
+          </div>
+          <p>دریافت توکن از طریق Gateway:</p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang">bash</span><button class="copy-btn" data-code="curl -X POST http://localhost:8000/v1/gateway/auth/token \
+  -H \"Content-Type: application/json\" \
+  -d '{\"username\": \"admin\", \"password\": \"your_password\"}'">کپی</button></div>
+            <pre><code>curl -X POST http://localhost:8000/v1/gateway/auth/token \
+  -H "Content-Type: application/json" \
+  -d '{"username": "admin", "password": "your_password"}'</code></pre>
+          </div>
+          <p><strong>پاسخ:</strong></p>
+          <div class="code-block">
+            <div class="code-block-header"><span class="lang">json</span><button class="copy-btn" data-code="{...}">کپی</button></div>
+            <pre><code>{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "token_type": "bearer",
+  "expires_in": 3600
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rate Limits -->
+      <div class="card" style="margin-top: var(--space-6);">
+        <div class="card-header">
+          <h3 class="card-title">محدودیت نرخ (Rate Limits)</h3>
+        </div>
+        <div class="card-body">
+          <table>
+            <thead><tr><th>Endpoint Group</th><th>Requests/Minute</th><th>Burst</th><th>Headers</th></tr></thead>
+            <tbody>
+              <tr><td>Health Checks</td><td>600</td><td>100</td><td>X-RateLimit-*</td></tr>
+              <tr><td>NLU Parse</td><td>120</td><td>20</td><td>X-RateLimit-*</td></tr>
+              <tr><td>MCP Tools</td><td>30</td><td>5</td><td>X-RateLimit-*</td></tr>
+              <tr><td>Report Generation</td><td>20</td><td>3</td><td>X-RateLimit-*</td></tr>
+              <tr><td>Auth/Token</td><td>10</td><td>3</td><td>X-RateLimit-*</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top: var(--space-4); color: var(--color-text-tertiary); font-size: 0.875rem;">هدرهای پاسخ: <code>X-RateLimit-Limit</code>، <code>X-RateLimit-Remaining</code>، <code>X-RateLimit-Reset</code>، <code>Retry-After</code> (عند تجاوز)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="section" style="background-color: var(--color-bg-alt);" aria-labelledby="faq-title">
+    <div class="container">
+      <header class="text-center" style="max-width: 700px; margin: 0 auto var(--space-16);">
+        <h2 id="faq-title">سوالات متداول</h2>
+        <p>پاسخ‌های سریع به پرسش‌های رایج کاربران</p>
+      </header>
+
+      <div class="accordion" style="max-width: 900px; margin: 0 auto;">
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-1">
+            <span>سیلی دقیقاً چیست و چه کاربردی دارد؟</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-content" id="faq-1">
+            <div class="accordion-content-inner">
+              <p>سیلی (Sylvie) یک پلتفرم جامع امنیت و تست نفوذ است که فرآیند ارزیابی امنیت را از کشف سطح حمله تا گزارش‌گیری نهایی خودکار می‌کند. شامل موتور NLU فارسی، ارکیترکچر میکروسرویس، ابزارهای استاندارد صنعت (nmap، nuclei، hydra، sqlmap، testssl)، و سیستم گزارش‌گیری با MinIO می‌باشد. برای تیم‌های قرمز، تست‌نفوذکنندگان، و سازمان‌هایی که نیاز به ارزیابی امنیت مداوم دارند طراحی شده است.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-2">
+            <span>آیا سیلی فقط برای لینوکس است؟</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-content" id="faq-2">
+            <div class="accordion-content-inner">
+              <p>سیلی بر پایه Docker است، بنابراین در هر پلتفرمی که Docker را پشتیبانی کند (Linux، macOS، Windows با WSL2/Docker Desktop) قابل اجرا است. برای پروداکشن، لینوکس (Ubuntu 22.04+، Debian 12+، RHEL 9+) توصیه می‌شود.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-3">
+            <span>چگونه می‌توانم ابزار سفارشی به Sylvie-MCP اضافه کنم؟</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-content" id="faq-3">
+            <div class="accordion-content-inner">
+              <p>فایل <code>Dockerfile.secops_mcp</code> را ویرایش کنید. ابزار جدید را در مرحله <code>apt-get install</code> یا با دانلود باینری اضافه کنید، سپس endpoint جدید در <code>sylvie_mcp/main.py</code> تعریف کنید. کانتینر را rebuild کنید: <code>docker compose build --no-cache sylvie-mcp</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-4">
+            <span>پایگاه داده چگونه مهاجرت (Migrate) می‌شود؟</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-content" id="faq-4">
+            <div class="accordion-content-inner">
+              <p>سیلی از Alembic برای میگریشن دیتابیس استفاده می‌کند. برای اجرای میگریشن‌ها: <code>docker compose exec gateway alembic upgrade head</code>. برای ایجاد میگریشن جدید: <code>docker compose exec gateway alembic revision --autogenerate -m "description"</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-5">
+            <span>چگونه گزارش‌های PDF را سفارشی کنم؟</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-content" id="faq-5">
+            <div class="accordion-content-inner">
+              <p>템پلیت‌های گزارش در <code>services/report/templates/</code> قرار دارند (Jinja2). می‌توانید HTML/CSS را ویرایش کنید. برای اضافه کردن بخش جدید، مدل در <code>services/report/models.py</code> و منطق در <code>services/report/main.py</code> را بروز کنید.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-6">
+            <span>مانیتورینگ و هشدارها چگونه تنظیم می‌شوند؟</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-content" id="faq-6">
+            <div class="accordion-content-inner">
+              <p>هر سرویس endpoint <code>/health</code> و <code>/metrics</code> (Prometheus format) دارد. برای استقرار پروداکشن، Prometheus + Grafana + Alertmanager توصیه می‌شود. داشبوردهای آماده در <code>deploy/monitoring/</code> موجودند.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-7">
+            <span>پشتیبانی از TLS/mTLS چگونه است؟</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-content" id="faq-7">
+            <div class="accordion-content-inner">
+              <p>Gateway از TLS Termination پشتیبانی می‌کند (گواهی در <code>deploy/certs/</code>). ارتباطات بین‌سروسی می‌تواند با mTLS ایمن شود (نیاز به CA مشترک و توزیع گواهی در کانتینرها). برای فعال‌سازی، متغیر <code>ENABLE_MTLS=true</code> را در .env ست کنید.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-8">
+            <span>چطور می‌توانم در توسعه سیلی مشارکت کنم؟</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-content" id="faq-8">
+            <div class="accordion-content-inner">
+              <p>مخزن را Fork کنید، Branch جدید بسازید (<code>feat/</code>، <code>fix/</code>، <code>docs/</code>)، تغییرات را با تست‌ها همراه Commit کنید، و Pull Request باز کنید. راهنمای مشارکت در <code>CONTRIBUTING.md</code> و کد conduite در <code>CODE_OF_CONDUCT.md</code> موجود است.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA Section ===== -->
+  <section class="section" style="background: linear-gradient(135deg, var(--color-brand) 0%, #155ab6 100%);" aria-labelledby="cta-title">
+    <div class="container text-center" style="color: white;">
+      <h2 id="cta-title" style="color: white; margin-bottom: var(--space-4);">آماده‌ید تا امنیت را خودکار کنید؟</h2>
+      <p style="font-size: 1.25rem; opacity: 0.9; margin-bottom: var(--space-8); max-width: 600px; margin-left: auto; margin-right: auto;">سیلی را امروز استقرار دهید و تست‌های نفوذ را از ساعت‌ها به دقیقه‌ها برسانید.</p>
+      <div class="flex justify-center gap-4 flex-wrap">
+        <a href="#getting-started" class="btn btn-lg" style="background-color: white; color: var(--color-brand); border-color: white;">شروع رایگان</a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-outline btn-lg" style="border-color: white; color: white;">مشاهده کد منبع</a>
+      </div>
+      <p style="margin-top: var(--space-8); opacity: 0.7; font-size: 0.9375rem;">متن‌باز • خودمیزبان • بدون وابستگی به ابر • قابل توسعه</p>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-brand" style="margin-bottom: var(--space-4);">
+            <span class="nav-brand-icon" aria-hidden="true">س</span>
+            <span>سیلی</span>
+          </a>
+          <p>پلتفرم هوشمند امنیت و تست نفوذ برای تیم‌های مدرن. ساخته شده با دقت، امنیت، و سادگی در ذهن.</p>
+        </div>
+        <nav aria-label="پشتیبانی">
+          <h4 class="footer-title">پشتیبانی</h4>
+          <div class="footer-links">
+            <a href="#docs" class="footer-link">مستندات</a>
+            <a href="#faq" class="footer-link">سوالات متداول</a>
+            <a href="#api" class="footer-link">مرجع API</a>
+            <a href="#" class="footer-link">تماس با ما</a>
+          </div>
+        </nav>
+        <nav aria-label="منابع">
+          <h4 class="footer-title">منابع</h4>
+          <div class="footer-links">
+            <a href="https://github.com" target="_blank" rel="noopener" class="footer-link">گیت‌هاب</a>
+            <a href="#" class="footer-link">Discord</a>
+            <a href="#" class="footer-link">وبلاگ</a>
+            <a href="#" class="footer-link">Changelog</a>
+          </div>
+        </nav>
+        <nav aria-label="قانونی">
+          <h4 class="footer-title">قانونی</h4>
+          <div class="footer-links">
+            <a href="#" class="footer-link">شرایط استفاده</a>
+            <a href="#" class="footer-link">حریم خصوصی</a>
+            <a href="#" class="footer-link">سیاست امنیتی</a>
+            <a href="#" class="footer-link">مجوز MIT</a>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">© ۲۰۲۴ سیلی. تمام حقوق محفوظ است. ساخته شده با ❤️ برای جامعه امنیت سایبری.</p>
+        <div class="footer-social">
+          <a href="https://github.com" target="_blank" rel="noopener" aria-label="گیت‌هاب"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+          <a href="#" aria-label="توییتر"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.24-3.308.54-8.373-8.945L4.987 21.75H1.678l7.734-8.55-8.494-9.19 3.31-.546 8.135 8.54 7.892-8.54z"/></svg></a>
+          <a href="#" aria-label="دiscop"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.442.75-.691 1.135a18.27 18.27 0 0 0-5.487 0A12.64 12.64 0 0 0 8.49 4.32a.077.077 0 0 0-.032-.013.077.077 0 0 0-.079-.024 19.736 19.736 0 0 0-4.885 1.515.067.067 0 0 0-.031.019C.533 9.046-.32 13.58.099 18.057a.083.083 0 0 0 .031.055.079.079 0 0 0 .08.017c4.012-3.633 8.314-5.93 13.122-5.93s9.11 2.297 13.122 5.93a.077.077 0 0 0 .08-.017.072.072 0 0 0 .032-.054c.418-4.506-.419-9.045-1.698-13.614a.061.061 0 0 0-.032-.02zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" aria-label="اسکرول به بالا" title="بالا">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ===== JavaScript ===== -->
+  <script>
+    (function() {
+      'use strict';
+
+      // Copy button functionality
+      document.querySelectorAll('.copy-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var code = this.getAttribute('data-code');
+          if (!code) return;
+
+          navigator.clipboard.writeText(code).then(function() {
+            var originalText = btn.textContent;
+            btn.textContent = 'کپی شد!';
+            btn.classList.add('copied');
+            setTimeout(function() {
+              btn.textContent = originalText;
+              btn.classList.remove('copied');
+            }, 2000);
+          }).catch(function() {
+            btn.textContent = 'خطا';
+            setTimeout(function() { btn.textContent = 'کپی'; }, 2000);
+          });
+        });
+      });
+
+      // Accordion functionality
+      document.querySelectorAll('.accordion-trigger').forEach(function(trigger) {
+        trigger.addEventListener('click', function() {
+          var item = this.closest('.accordion-item');
+          var content = item.querySelector('.accordion-content');
+          var isOpen = item.classList.toggle('open');
+          this.setAttribute('aria-expanded', isOpen);
+
+          if (isOpen) {
+            content.style.maxHeight = content.scrollHeight + 'px';
+          } else {
+            content.style.maxHeight = '0';
+          }
+        });
+      });
+
+      // Scroll to top button
+      var scrollTopBtn = document.querySelector('.scroll-top');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+          scrollTopBtn.classList.add('visible');
+        } else {
+          scrollTopBtn.classList.remove('visible');
+        }
+      }, { passive: true });
+
+      scrollTopBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+          var targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          var target = document.querySelector(targetId);
+          if (target) {
+            e.preventDefault();
+            var navHeight = document.querySelector('.nav').offsetHeight;
+            var targetPosition = target.getBoundingClientRect().top + window.scrollY - navHeight - 20;
+            window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+
+            // Update URL without scroll
+            history.pushState(null, null, targetId);
+          }
+        });
+      });
+
+      // Intersection Observer for animations
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = '1';
+              entry.target.style.transform = 'translateY(0)';
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.animate-fade-in-up, .animate-slide-in-right').forEach(function(el) {
+          observer.observe(el);
+        });
+      }
+
+      // Active nav link highlighting
+      var sections = document.querySelectorAll('section[id]');
+      var navLinks = document.querySelectorAll('.nav-link');
+
+      window.addEventListener('scroll', function() {
+        var scrollPos = window.scrollY + 100;
+        sections.forEach(function(section) {
+          if (section.offsetTop <= scrollPos && (section.offsetTop + section.offsetHeight) > scrollPos) {
+            var id = section.getAttribute('id');
+            navLinks.forEach(function(link) {
+              link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+            });
+          }
+        });
+      }, { passive: true });
+
+      // Keyboard navigation for accordions
+      document.querySelectorAll('.accordion-trigger').forEach(function(trigger) {
+        trigger.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            this.click();
+          }
+        });
+      });
+
+      // Keyboard navigation for copy buttons
+      document.querySelectorAll('.copy-btn').forEach(function(btn) {
+        btn.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            this.click();
+          }
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>

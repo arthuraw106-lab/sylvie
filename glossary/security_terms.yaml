@@ -1,0 +1,204 @@
+# Bilingual Security Glossary
+# Maps Persian, English, and Finglish terms to canonical concept IDs
+# Used by NL Intelligence Service for deterministic entity extraction
+
+# Vulnerability Assessment
+- id: vulnerability
+  fa: "آسیب‌پذیری"
+  fa_latn: "asib-paziri"
+  en: "vulnerability"
+  aliases: ["weakness", "flaw", "security hole"]
+  ambiguity: "Distinguish from 'threat' (تهدID) and 'risk' (ریسک)"
+
+- id: vulnerability_scan
+  fa: "اسکن آسیب‌پذیری"
+  fa_latn: "scan asib-paziri"
+  en: "vulnerability scan"
+  aliases: ["vuln scan", "security scan", "اسکن امنیتی"]
+  profiles: ["safe_checks_only", "standard", "deep"]
+
+- id: port_scan
+  fa: "اسکن پورت"
+  fa_latn: "scan port"
+  en: "port scan"
+  aliases: ["port scanning", "network scan", "اسکن شبکه"]
+
+- id: safe_checks_only
+  fa: "فقط بررسی‌های ایمن"
+  fa_latn: "faqat barresi-ha-ye safe"
+  en: "safe checks only"
+  description: "Non-intrusive checks that don't exploit or disrupt services"
+
+# Penetration Testing
+- id: penetration_test
+  fa: "تست نفوذ"
+  fa_latn: "test nofooz"
+  en: "penetration test"
+  aliases: ["pentest", "pen test", "نфуzi"]
+  operation_class: "C3"
+  requires_approval: true
+
+- id: exploit
+  fa: "استفاده از حفره"
+  fa_latn: "esteadeh az hofore"
+  en: "exploit"
+  aliases: ["exploitation", "weaponize"]
+  prohibited: true
+
+# Defensive Operations
+- id: hardening
+  fa: "سخت‌سازی"
+  fa_latn: "sakht-sazi"
+  en: "hardening"
+  aliases: ["secure configuration", "lockdown", "تنظیمات امن"]
+
+- id: detection_engineering
+  fa: "مهندسی تشخیص"
+  fa_latn: "mohandesi tashkhis"
+  en: "detection engineering"
+  aliases: ["detection rule", "SIEM rule", "Sigma rule"]
+
+- id: log_analysis
+  fa: "تحلیل لاگ"
+  fa_latn: "tahlil log"
+  en: "log analysis"
+  aliases: ["log review", "log triage", "بررسی لاگ"]
+
+- id: threat_modeling
+  fa: "مدل‌سازی تهدید"
+  fa_latn: "model-sazi tahdid"
+  en: "threat modeling"
+  aliases: ["threat model", "STRIDE", "PASTA"]
+
+# Network Security
+- id: firewall_ruleset
+  fa: "قوانین فایروال"
+  fa_latn: "ghavanin firewall"
+  en: "firewall ruleset"
+  aliases: ["firewall config", "ACL", "access control list"]
+
+- id: network_architecture_review
+  fa: "بازبینی معماری شبکه"
+  fa_latn: "bazbin-e memari-ye shabake"
+  en: "network architecture review"
+  aliases: ["network design review", "segmentation review"]
+
+- id: network_config_review
+  fa: "بازبینی تنظیمات شبکه"
+  fa_latn: "bazbin-e tanzimat-e shabake"
+  en: "network configuration review"
+  aliases: ["device config review", "router config", "switch config"]
+
+# Code Security
+- id: code_review
+  fa: "بازبینی کد"
+  fa_latn: "bazbin-e code"
+  en: "code review"
+  aliases: ["secure code review", "SAST", "static analysis"]
+
+- id: secret_scanning
+  fa: "اسکن مخفیات"
+  fa_latn: "scan makhfiat"
+  en: "secret scanning"
+  aliases: ["credential scanning", "API key detection"]
+
+# Educational
+- id: explain_concept
+  fa: "توضیح مفهوم"
+  fa_latn: "tozih mafhum"
+  en: "explain concept"
+  aliases: ["what is", "define", "تعریف", "چیست"]
+
+- id: lab_exercise
+  fa: "تمرین آزمایشگاهی"
+  fa_latn: "tamrin-e azmayeshgahi"
+  en: "lab exercise"
+  aliases: ["hands-on lab", "training lab", "practice environment"]
+
+# Assets & Scope
+- id: asset
+  fa: "دارایی"
+  fa_latn: "darayi"
+  en: "asset"
+  aliases: ["target", "resource", "system"]
+
+- id: scope
+  fa: "دامنه مجاز"
+  fa_latn: "dahane-ye mojaz"
+  en: "scope"
+  aliases: ["authorized scope", "engagement scope", "محدودیت‌ها"]
+
+- id: engagement
+  fa: "پروژه/قرارداد"
+  fa_latn: "project/gharardad"
+  en: "engagement"
+  aliases: ["project", "contract", "assessment"]
+
+# Approval & Policy
+- id: approval
+  fa: "تأیید"
+  fa_latn: "taeid"
+  en: "approval"
+  aliases: ["authorization", "sign-off", "مجوز"]
+
+- id: rate_limit
+  fa: "محدودیت نرخ"
+  fa_latn: "mahdudiyat-e nerkh"
+  en: "rate limit"
+  aliases: ["throttling", "pps limit", "bandwidth limit"]
+
+# Report & Findings
+- id: finding
+  fa: "یافت"
+  fa_latn: "yaft"
+  en: "finding"
+  aliases: ["issue", "vulnerability found", "security issue"]
+
+- id: severity_critical
+  fa: " بحرانی"
+  fa_latn: "bohran"
+  en: "critical"
+  aliases: ["P0", "sev-0"]
+
+- id: severity_high
+  fa: "بالا"
+  fa_latn: "bala"
+  en: "high"
+  aliases: ["P1", "sev-1"]
+
+- id: severity_medium
+  fa: "متوسط"
+  fa_latn: "motavaset"
+  en: "medium"
+  aliases: ["P2", "sev-2"]
+
+- id: severity_low
+  fa: "پایین"
+  fa_latn: "payin"
+  en: "low"
+  aliases: ["P3", "sev-3"]
+
+- id: severity_info
+  fa: "اطلاعاتی"
+  fa_latn: "ettelaati"
+  en: "info"
+  aliases: ["informational", "P4"]
+
+# Common Persian/Finglish patterns
+- id: check
+  fa: "چک کن"
+  fa_latn: "check kon"
+  en: "check"
+  aliases: ["بررسی کن", "تحلیل کن", "ببین"]
+
+- id: scan
+  fa: "اسکن کن"
+  fa_latn: "scan kon"
+  en: "scan"
+  aliases: ["اسکن", "بازبینی", "بررسی امنیتی"]
+
+- id: show
+  fa: "نشان بده"
+  fa_latn: "neshan bede"
+  en: "show"
+  aliases: ["display", "list", "لیست کن", "보고 کن"]

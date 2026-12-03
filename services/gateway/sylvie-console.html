@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="سیلی - کنسول وب تعاملی برای مدیریت و تست اپلیکیشن">
+  <title>سیلی (Sylvie) - کنسول وب تعاملی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== CSS Custom Properties ===== */
+    :root {
+      --color-bg: #0d1117;
+      --color-bg-alt: #161b22;
+      --color-bg-warm: #1f2937;
+      --color-surface: #161b22;
+      --color-surface-elevated: #21262d;
+      --color-border: rgba(255, 255, 255, 0.1);
+      --color-border-strong: rgba(255, 255, 255, 0.15);
+      --color-border-subtle: rgba(255, 255, 255, 0.05);
+
+      --color-text-primary: rgba(255, 255, 255, 0.95);
+      --color-text-secondary: #8b949e;
+      --color-text-tertiary: #6e7681;
+      --color-text-quaternary: #484f58;
+
+      --color-brand: #58a6ff;
+      --color-brand-hover: #79b8ff;
+      --color-brand-light: rgba(88, 166, 255, 0.15);
+      --color-brand-text: #58a6ff;
+
+      --color-success: #3fb950;
+      --color-success-bg: rgba(63, 185, 80, 0.15);
+      --color-warning: #d29922;
+      --color-warning-bg: rgba(210, 153, 34, 0.15);
+      --color-error: #f85149;
+      --color-error-bg: rgba(248, 81, 73, 0.15);
+      --color-info: #58a6ff;
+      --color-info-bg: rgba(88, 166, 255, 0.15);
+
+      --shadow-sm: rgba(0, 0, 0, 0.3) 0px 1px 2px;
+      --shadow-md: rgba(0, 0, 0, 0.4) 0px 4px 8px;
+      --shadow-lg: rgba(0, 0, 0, 0.5) 0px 12px 24px;
+      --shadow-xl: rgba(0, 0, 0, 0.6) 0px 20px 40px;
+      --shadow-card: rgba(0, 0, 0, 0.4) 0px 4px 18px;
+      --shadow-float: rgba(0, 0, 0, 0.3) 0px 2px 8px;
+
+      --focus-ring: 0 0 0 3px rgba(88, 166, 255, 0.3);
+      --focus-outline: 2px solid var(--color-brand);
+
+      --font-sans: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+      --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+      --space-12: 48px; --space-16: 64px;
+
+      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --radius-xl: 20px;
+      --radius-pill: 9999px; --radius-full: 50%;
+
+      --transition-fast: 120ms ease; --transition-base: 200ms ease; --transition-slow: 300ms ease;
+
+      --container-max: 1400px;
+
+      --z-dropdown: 100; --z-sticky: 200; --z-modal: 300; --z-toast: 400;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --color-bg: #ffffff; --color-bg-alt: #f6f8fa; --color-bg-warm: #f0f2f5;
+        --color-surface: #ffffff; --color-surface-elevated: #ffffff;
+        --color-border: rgba(27, 31, 35, 0.1); --color-border-strong: rgba(27, 31, 35, 0.15);
+        --color-border-subtle: rgba(27, 31, 35, 0.05);
+        --color-text-primary: #1f2328; --color-text-secondary: #57606a;
+        --color-text-tertiary: #6e7781; --color-text-quaternary: #959da5;
+        --color-brand: #0969da; --color-brand-hover: #0550ae;
+        --color-brand-light: rgba(9, 105, 218, 0.1);
+        --shadow-sm: rgba(27, 31, 35, 0.04) 0px 1px 2px;
+        --shadow-md: rgba(27, 31, 35, 0.08) 0px 4px 8px;
+        --shadow-lg: rgba(27, 31, 35, 0.12) 0px 12px 24px;
+        --shadow-card: rgba(27, 31, 35, 0.08) 0px 4px 18px;
+        --focus-ring: 0 0 0 3px rgba(9, 105, 218, 0.3);
+      }
+    }
+
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-sans); font-size: 14px; font-weight: 400; line-height: 1.6; color: var(--color-text-primary); background-color: var(--color-bg); -webkit-font-smoothing: antialiased; }
+    ::selection { background-color: var(--color-brand-light); color: var(--color-brand-text); }
+    a { color: var(--color-brand); text-decoration: none; transition: color var(--transition-fast); }
+    a:hover { color: var(--color-brand-hover); text-decoration: underline; }
+
+    /* ===== Layout ===== */
+    .app-layout { display: grid; grid-template-columns: 280px 1fr; grid-template-rows: 56px 1fr; height: 100vh; overflow: hidden; }
+    @media (max-width: 1024px) { .app-layout { grid-template-columns: 1fr; grid-template-rows: 56px auto 1fr; } }
+
+    /* ===== Header ===== */
+    .header { grid-column: 1 / -1; background-color: var(--color-surface); border-bottom: 1px solid var(--color-border); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-6); z-index: var(--z-sticky); }
+    .header-left { display: flex; align-items: center; gap: var(--space-4); }
+    .header-brand { display: flex; align-items: center; gap: var(--space-3); font-weight: 700; font-size: 1.125rem; color: var(--color-text-primary); text-decoration: none; }
+    .header-brand-icon { width: 32px; height: 32px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--color-brand), #8b5cf6); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; }
+    .header-tabs { display: flex; gap: var(--space-1); }
+    .header-tab { padding: var(--space-2) var(--space-4); font-size: 0.875rem; font-weight: 500; color: var(--color-text-secondary); background: none; border: none; border-radius: var(--radius-md); cursor: pointer; transition: all var(--transition-fast); white-space: nowrap; }
+    .header-tab:hover { color: var(--color-text-primary); background-color: var(--color-bg-alt); }
+    .header-tab.active { color: var(--color-brand); background-color: var(--color-brand-light); }
+    .header-right { display: flex; align-items: center; gap: var(--space-3); }
+    .connection-status { display: flex; align-items: center; gap: var(--space-2); font-size: 0.8125rem; color: var(--color-text-tertiary); }
+    .status-dot { width: 8px; height: 8px; border-radius: var(--radius-full); background-color: var(--color-text-quaternary); }
+    .status-dot.connected { background-color: var(--color-success); box-shadow: 0 0 8px var(--color-success); }
+    .status-dot.connecting { background-color: var(--color-warning); animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    /* ===== Sidebar ===== */
+    .sidebar { background-color: var(--color-surface); border-right: 1px solid var(--color-border); display: flex; flex-direction: column; overflow-y: auto; padding: var(--space-4); }
+    .sidebar-section { margin-bottom: var(--space-6); }
+    .sidebar-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-tertiary); margin-bottom: var(--space-3); padding: 0 var(--space-2); }
+    .sidebar-nav { display: flex; flex-direction: column; gap: var(--space-1); }
+    .sidebar-item { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); font-size: 0.875rem; font-weight: 500; color: var(--color-text-secondary); border-radius: var(--radius-md); text-decoration: none; transition: all var(--transition-fast); cursor: pointer; border: none; background: none; font-family: inherit; width: 100%; text-align: right; }
+    .sidebar-item:hover, .sidebar-item.active { color: var(--color-text-primary); background-color: var(--color-bg-alt); }
+    .sidebar-item.active { color: var(--color-brand); background-color: var(--color-brand-light); }
+    .sidebar-item svg { flex-shrink: 0; width: 18px; height: 18px; }
+    .sidebar-divider { height: 1px; background-color: var(--color-border); margin: var(--space-4) 0; }
+
+    /* ===== Main Content ===== */
+    .main-content { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; overflow: hidden; background-color: var(--color-bg); }
+    @media (max-width: 1024px) { .main-content { grid-column: 1; grid-row: 3; } }
+
+    .tab-panel { display: none; flex-direction: column; height: 100%; overflow: hidden; }
+    .tab-panel.active { display: flex; }
+
+    /* ===== Terminal Panel ===== */
+    .terminal-panel { display: flex; flex-direction: column; height: 100%; }
+    .terminal-header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-5); background-color: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+    .terminal-title { font-weight: 600; font-size: 0.9375rem; display: flex; align-items: center; gap: var(--space-2); }
+    .terminal-actions { display: flex; gap: var(--space-2); }
+    .terminal-body { flex: 1; overflow: hidden; position: relative; }
+    .terminal-container { width: 100%; height: 100%; background-color: var(--color-bg); }
+
+    /* xterm.js styles */
+    .xterm { font-family: var(--font-mono) !important; font-size: 13px !important; line-height: 1.5 !important; }
+    .xterm-cursor { background-color: var(--color-brand) !important; }
+    .xterm .xterm-rows { padding: var(--space-4) !important; }
+
+    /* ===== API Explorer Panel ===== */
+    .api-panel { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+    .api-header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-5); background-color: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+    .api-toolbar { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
+    .api-body { flex: 1; display: grid; grid-template-columns: 320px 1fr; overflow: hidden; }
+    @media (max-width: 1024px) { .api-body { grid-template-columns: 1fr; } }
+    .api-endpoints { background-color: var(--color-surface); border-right: 1px solid var(--color-border); overflow-y: auto; padding: var(--space-4); }
+    .api-endpoint-group { margin-bottom: var(--space-5); }
+    .api-endpoint-group-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-tertiary); margin-bottom: var(--space-3); }
+    .api-endpoint { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); font-size: 0.8125rem; font-family: var(--font-mono); border-radius: var(--radius-sm); cursor: pointer; transition: all var(--transition-fast); margin-bottom: var(--space-1); background-color: transparent; border: none; color: var(--color-text-secondary); width: 100%; text-align: left; font-family: inherit; }
+    .api-endpoint:hover { background-color: var(--color-bg-alt); color: var(--color-text-primary); }
+    .api-endpoint.active { background-color: var(--color-brand-light); color: var(--color-brand); }
+    .api-endpoint .method { font-weight: 600; font-size: 0.75rem; padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); min-width: 56px; text-align: center; }
+    .api-endpoint .method.get { background-color: rgba(63, 185, 80, 0.2); color: var(--color-success); }
+    .api-endpoint .method.post { background-color: rgba(88, 166, 255, 0.2); color: var(--color-brand); }
+    .api-endpoint .method.put { background-color: rgba(210, 153, 34, 0.2); color: var(--color-warning); }
+    .api-endpoint .method.delete { background-color: rgba(248, 81, 73, 0.2); color: var(--color-error); }
+    .api-workspace { flex: 1; display: flex; flex-direction: column; overflow: hidden; background-color: var(--color-bg); }
+    .api-request, .api-response { padding: var(--space-5); overflow-y: auto; }
+    .api-request { border-bottom: 1px solid var(--color-border); background-color: var(--color-surface); }
+    .api-response { flex: 1; background-color: var(--color-bg); }
+    .section-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-tertiary); margin-bottom: var(--space-3); display: flex; align-items: center; justify-content: space-between; }
+    .request-line { display: flex; gap: var(--space-2); margin-bottom: var(--space-4); flex-wrap: wrap; }
+    .request-method { padding: var(--space-2) var(--space-3); font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 600; border-radius: var(--radius-sm); background-color: var(--color-brand-light); color: var(--color-brand); min-width: 80px; text-align: center; }
+    .request-url { flex: 1; min-width: 200px; padding: var(--space-2) var(--space-3); font-family: var(--font-mono); font-size: 0.875rem; background-color: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text-primary); }
+    .request-url:focus { outline: none; border-color: var(--color-brand); box-shadow: var(--focus-ring); }
+    .request-headers, .request-body { margin-bottom: var(--space-4); }
+    .request-textarea { width: 100%; min-height: 120px; padding: var(--space-3); font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.6; background-color: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text-primary); resize: vertical; }
+    .request-textarea:focus { outline: none; border-color: var(--color-brand); box-shadow: var(--focus-ring); }
+    .send-btn { padding: var(--space-3) var(--space-6); font-weight: 600; font-size: 0.9375rem; }
+    .response-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3); flex-wrap: wrap; gap: var(--space-2); }
+    .response-status { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-mono); font-size: 0.875rem; }
+    .status-code { padding: var(--space-1) var(--space-3); font-weight: 600; border-radius: var(--radius-sm); }
+    .status-code.success { background-color: var(--color-success-bg); color: var(--color-success); }
+    .status-code.error { background-color: var(--color-error-bg); color: var(--color-error); }
+    .status-code.pending { background-color: var(--color-warning-bg); color: var(--color-warning); }
+    .response-time { color: var(--color-text-tertiary); font-size: 0.8125rem; }
+    .response-body { font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: var(--color-text-secondary); background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-4); min-height: 200px; }
+    .response-body.json { color: var(--color-text-primary); }
+
+    /* ===== Services Panel ===== */
+    .services-panel { padding: var(--space-6); overflow-y: auto; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-5); }
+    .service-card { background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); transition: all var(--transition-base); }
+    .service-card:hover { border-color: var(--color-border-strong); box-shadow: var(--shadow-card); }
+    .service-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: var(--space-4); }
+    .service-name { font-weight: 600; font-size: 1rem; display: flex; align-items: center; gap: var(--space-2); }
+    .service-port { font-family: var(--font-mono); font-size: 0.75rem; padding: var(--space-1) var(--space-2); background-color: var(--color-bg-alt); border-radius: var(--radius-pill); color: var(--color-text-tertiary); }
+    .service-status { width: 10px; height: 10px; border-radius: var(--radius-full); margin-top: 2px; }
+    .service-status.healthy { background-color: var(--color-success); box-shadow: 0 0 8px var(--color-success); }
+    .service-status.unhealthy { background-color: var(--color-error); box-shadow: 0 0 8px var(--color-error); }
+    .service-status.unknown { background-color: var(--color-warning); }
+    .service-desc { font-size: 0.875rem; color: var(--color-text-secondary); margin-bottom: var(--space-4); line-height: 1.6; }
+    .service-endpoints { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+    .endpoint-tag { font-family: var(--font-mono); font-size: 0.75rem; padding: var(--space-1) var(--space-2); background-color: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text-tertiary); cursor: pointer; transition: all var(--transition-fast); }
+    .endpoint-tag:hover { background-color: var(--color-brand-light); border-color: var(--color-brand); color: var(--color-brand); }
+    .service-actions { display: flex; gap: var(--space-2); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-2) var(--space-4); font-family: inherit; font-size: 0.8125rem; font-weight: 600; border-radius: var(--radius-md); border: 1px solid transparent; cursor: pointer; transition: all var(--transition-fast); text-decoration: none; white-space: nowrap; }
+    .btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+    .btn-sm { padding: var(--space-1) var(--space-3); font-size: 0.75rem; }
+    .btn-primary { background-color: var(--color-brand); color: white; border-color: var(--color-brand); }
+    .btn-primary:hover { background-color: var(--color-brand-hover); border-color: var(--color-brand-hover); color: white; text-decoration: none; }
+    .btn-secondary { background-color: var(--color-surface); color: var(--color-text-primary); border-color: var(--color-border); }
+    .btn-secondary:hover { background-color: var(--color-bg-alt); border-color: var(--color-border-strong); text-decoration: none; }
+    .btn-ghost { background-color: transparent; color: var(--color-text-secondary); border-color: transparent; }
+    .btn-ghost:hover { background-color: var(--color-bg-alt); color: var(--color-text-primary); text-decoration: none; }
+
+    /* ===== Logs Panel ===== */
+    .logs-panel { display: flex; flex-direction: column; height: 100%; }
+    .logs-header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-5); background-color: var(--color-surface); border-bottom: 1px solid var(--color-border); flex-wrap: wrap; gap: var(--space-3); }
+    .logs-toolbar { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
+    .logs-body { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+    .logs-container { flex: 1; overflow-y: auto; padding: var(--space-4); font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.6; background-color: var(--color-bg); }
+    .log-line { padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); margin-bottom: var(--space-1); transition: background-color var(--transition-fast); white-space: pre-wrap; word-break: break-word; }
+    .log-line:hover { background-color: var(--color-bg-alt); }
+    .log-time { color: var(--color-text-tertiary); margin-left: var(--space-3); }
+    .log-level { font-weight: 600; padding: 0 var(--space-2); border-radius: var(--radius-sm); font-size: 0.75rem; margin-left: var(--space-2); }
+    .log-level.info { background-color: var(--color-info-bg); color: var(--color-info); }
+    .log-level.warn { background-color: var(--color-warning-bg); color: var(--color-warning); }
+    .log-level.error { background-color: var(--color-error-bg); color: var(--color-error); }
+    .log-level.debug { background-color: var(--color-bg-alt); color: var(--color-text-tertiary); }
+    .log-level.success { background-color: var(--color-success-bg); color: var(--color-success); }
+    .log-service { color: var(--color-brand); font-weight: 500; margin-left: var(--space-2); }
+    .log-message { color: var(--color-text-secondary); }
+    .logs-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--color-text-tertiary); gap: var(--space-3); text-align: center; }
+    .logs-empty svg { width: 64px; height: 64px; opacity: 0.5; }
+
+    /* ===== Settings Panel ===== */
+    .settings-panel { padding: var(--space-6); overflow-y: auto; max-width: 800px; }
+    .settings-section { background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); margin-bottom: var(--space-6); }
+    .settings-section-title { font-size: 1rem; font-weight: 600; margin-bottom: var(--space-5); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); display: flex; align-items: center; gap: var(--space-3); }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border-subtle); flex-wrap: wrap; gap: var(--space-3); }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-label { display: flex; flex-direction: column; gap: var(--space-1); }
+    .setting-name { font-weight: 500; color: var(--color-text-primary); }
+    .setting-desc { font-size: 0.8125rem; color: var(--color-text-tertiary); }
+    .setting-control { display: flex; align-items: center; gap: var(--space-3); }
+    .toggle { position: relative; width: 48px; height: 28px; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--color-border); transition: .3s; border-radius: 28px; }
+    .toggle-slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .3s; border-radius: 50%; box-shadow: var(--shadow-sm); }
+    .toggle input:checked + .toggle-slider { background-color: var(--color-brand); }
+    .toggle input:checked + .toggle-slider:before { transform: translateX(20px); }
+    .toggle input:focus-visible + .toggle-slider { box-shadow: var(--focus-ring); }
+    .input-field { padding: var(--space-2) var(--space-3); font-family: inherit; font-size: 0.875rem; background-color: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text-primary); min-width: 200px; }
+    .input-field:focus { outline: none; border-color: var(--color-brand); box-shadow: var(--focus-ring); }
+    .select-field { padding: var(--space-2) var(--space-3); font-family: inherit; font-size: 0.875rem; background-color: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text-primary); cursor: pointer; }
+    .select-field:focus { outline: none; border-color: var(--color-brand); box-shadow: var(--focus-ring); }
+
+    /* ===== Buttons ===== */
+    .btn-icon { padding: var(--space-2); border-radius: var(--radius-md); background-color: var(--color-bg-alt); border: 1px solid var(--color-border); color: var(--color-text-secondary); cursor: pointer; transition: all var(--transition-fast); display: flex; align-items: center; justify-content: center; }
+    .btn-icon:hover { background-color: var(--color-brand-light); border-color: var(--color-brand); color: var(--color-brand); }
+    .btn-icon:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+    /* ===== Toasts ===== */
+    .toast-container { position: fixed; bottom: var(--space-6); left: var(--space-6); z-index: var(--z-toast); display: flex; flex-direction: column; gap: var(--space-2); pointer-events: none; }
+    .toast { pointer-events: auto; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-lg); animation: slideIn 0.3s ease; max-width: 400px; }
+    .toast.success { border-left: 3px solid var(--color-success); }
+    .toast.error { border-left: 3px solid var(--color-error); }
+    .toast.warning { border-left: 3px solid var(--color-warning); }
+    .toast.info { border-left: 3px solid var(--color-info); }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
+
+    /* ===== Modal ===== */
+    .modal-overlay { position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); z-index: var(--z-modal); display: none; align-items: center; justify-content: center; padding: var(--space-6); }
+    .modal-overlay.open { display: flex; }
+    .modal { background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); width: 100%; max-width: 600px; max-height: 90vh; overflow: hidden; display: flex; flex-direction: column; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--color-border); }
+    .modal-title { font-weight: 600; font-size: 1rem; }
+    .modal-close { background: none; border: none; color: var(--color-text-tertiary); cursor: pointer; padding: var(--space-1); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; transition: all var(--transition-fast); }
+    .modal-close:hover { background-color: var(--color-bg-alt); color: var(--color-text-primary); }
+    .modal-body { padding: var(--space-6); overflow-y: auto; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: var(--space-3); padding: var(--space-4) var(--space-6); border-top: 1px solid var(--color-border); background-color: var(--color-bg-alt); }
+
+    /* ===== Reduced Motion ===== */
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+    /* ===== Scrollbar ===== */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background-color: var(--color-border-strong); border-radius: 4px; border: 2px solid transparent; background-clip: content-box; }
+    ::-webkit-scrollbar-thumb:hover { background-color: var(--color-text-tertiary); }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Header -->
+    <header class="header" role="banner">
+      <div class="header-left">
+        <a href="#" class="header-brand" aria-label="سیلی - کنسول">
+          <span class="header-brand-icon" aria-hidden="true">س</span>
+          <span>سیلی کنسول</span>
+        </a>
+        <nav class="header-tabs" role="tablist" aria-label="منوی اصلی">
+          <button class="header-tab active" role="tab" data-tab="terminal" aria-selected="true">ترمینال</button>
+          <button class="header-tab" role="tab" data-tab="api" aria-selected="false">اکسپلورر API</button>
+          <button class="header-tab" role="tab" data-tab="services" aria-selected="false">سرویس‌ها</button>
+          <button class="header-tab" role="tab" data-tab="logs" aria-selected="false">لاگ‌ها</button>
+          <button class="header-tab" role="tab" data-tab="settings" aria-selected="false">تنظیمات</button>
+        </nav>
+      </div>
+      <div class="header-right">
+        <div class="connection-status">
+          <span class="status-dot" id="connectionDot" aria-hidden="true"></span>
+          <span id="connectionText">متصل</span>
+        </div>
+        <button class="btn-icon" id="themeToggle" aria-label="تغییر تم" title="تغییر تم">
+          <svg id="themeIconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="themeIconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" role="complementary" aria-label="منوی کناری">
+      <div class="sidebar-section">
+        <span class="sidebar-title">ترمینال</span>
+        <nav class="sidebar-nav">
+          <button class="sidebar-item active" data-action="new-terminal" aria-label="ترمینال جدید">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            ترمینال اصلی
+          </button>
+          <button class="sidebar-item" data-action="new-terminal" aria-label="ترمینال جدید">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            ترمینال دوم
+          </button>
+        </nav>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section">
+        <span class="sidebar-title">دستورهای سریع</span>
+        <nav class="sidebar-nav">
+          <button class="sidebar-item" data-action="quick-cmd" data-cmd="docker compose ps" aria-label="وضعیت کانتینرها">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            وضعیت کانتینرها
+          </button>
+          <button class="sidebar-item" data-action="quick-cmd" data-cmd="docker compose logs --tail=50" aria-label="لاگ‌های اخیر">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+            لاگ‌های اخیر
+          </button>
+          <button class="sidebar-item" data-action="quick-cmd" data-cmd="curl -s http://localhost:8000/v1/gateway/health | jq" aria-label="چک سلامت Gateway">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            چک سلامت Gateway
+          </button>
+          <button class="sidebar-item" data-action="quick-cmd" data-cmd="curl -s http://localhost:8000/v1/nlu/health | jq" aria-label="چک سلامت NLU">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            چک سلامت NLU
+          </button>
+          <button class="sidebar-item" data-action="quick-cmd" data-cmd="curl -s http://localhost:8000/v1/mcp/health | jq" aria-label="چک سلامت MCP">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            چک سلامت MCP
+          </button>
+          <button class="sidebar-item" data-action="quick-cmd" data-cmd="curl -s http://localhost:8000/v1/scope-guard/health | jq" aria-label="چک سلامت Scope Guard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            چک سلامت Scope Guard
+          </button>
+          <button class="sidebar-item" data-action="quick-cmd" data-cmd="curl -s http://localhost:8000/v1/lab-orchestrator/health | jq" aria-label="چک سلامت Orchestrator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            چک سلامت Orchestrator
+          </button>
+        </nav>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section">
+        <span class="sidebar-title">منابع</span>
+        <nav class="sidebar-nav">
+          <a href="/docs/sylvie-docs-fa.html" target="_blank" class="sidebar-item" aria-label="مستندات کامل">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            مستندات کامل
+          </a>
+          <a href="http://16.192.57.145:8000/docs" target="_blank" class="sidebar-item" aria-label="Swagger Gateway">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Swagger Gateway
+          </a>
+          <a href="http://16.192.57.145:8008/docs" target="_blank" class="sidebar-item" aria-label="Swagger MCP">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Swagger MCP
+          </a>
+          <a href="http://16.192.57.145:9001" target="_blank" class="sidebar-item" aria-label="MinIO Console">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            MinIO Console
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" role="main">
+      <!-- Terminal Tab -->
+      <div class="tab-panel active" id="tab-terminal" role="tabpanel" aria-label="ترمینال">
+        <div class="terminal-panel">
+          <div class="terminal-header">
+            <div class="terminal-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+              ترمینال وب
+            </div>
+            <div class="terminal-actions">
+              <button class="btn-icon" id="terminalClear" aria-label="پاک کردن ترمینال" title="پاک کردن">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+              </button>
+              <button class="btn-icon" id="terminalReset" aria-label="ریست ترمینال" title="ریست">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-container" id="terminal"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- API Explorer Tab -->
+      <div class="tab-panel" id="tab-api" role="tabpanel" aria-label="اکسپلورر API">
+        <div class="api-panel">
+          <div class="api-header">
+            <h2 style="font-size: 1rem; font-weight: 600;">اکسپلورر API</h2>
+            <div class="api-toolbar">
+              <select class="select-field" id="apiBaseUrl" style="min-width: 200px;">
+                <option value="http://localhost:8000">Gateway (پورت ۸۰۰۰)</option>
+                <option value="http://localhost:8001">NLU (پورت ۸۰۰۱)</option>
+                <option value="http://localhost:8002">Orchestrator (پورت ۸۰۰۲)</option>
+                <option value="http://localhost:8003">Scope Guard (پورت ۸۰۰۳)</option>
+                <option value="http://localhost:8004">Approval (پورت ۸۰۰۴)</option>
+                <option value="http://localhost:8005">Audit (پورت ۸۰۰۵)</option>
+                <option value="http://localhost:8006">Report (پورت ۸۰۰۶)</option>
+                <option value="http://localhost:8008">MCP (پورت ۸۰۰۸)</option>
+              </select>
+              <input type="text" class="input-field" id="authToken" placeholder="JWT Token (اختیاری)" style="min-width: 200px;">
+            </div>
+          </div>
+          <div class="api-body">
+            <div class="api-endpoints" id="apiEndpoints"></div>
+            <div class="api-workspace">
+              <div class="api-request">
+                <div class="section-label">
+                  <span>درخواست</span>
+                  <button class="btn btn-primary send-btn" id="sendRequest">ارسال درخواست</button>
+                </div>
+                <div class="request-line">
+                  <select class="request-method" id="requestMethod">
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                    <option value="PUT">PUT</option>
+                    <option value="DELETE">DELETE</option>
+                  </select>
+                  <input type="text" class="request-url" id="requestUrl" placeholder="/v1/...">
+                </div>
+                <div class="request-headers">
+                  <div class="section-label">هدرها (JSON)</div>
+                  <textarea class="request-textarea" id="requestHeaders" placeholder='{"Content-Type": "application/json", "Authorization": "Bearer <token>"}' spellcheck="false"></textarea>
+                </div>
+                <div class="request-body">
+                  <div class="section-label">بدنه درخواست (JSON)</div>
+                  <textarea class="request-textarea" id="requestBody" placeholder='{"key": "value"}' spellcheck="false"></textarea>
+                </div>
+              </div>
+              <div class="api-response">
+                <div class="response-header">
+                  <div class="section-label">پاسخ</div>
+                  <div>
+                    <button class="btn btn-secondary btn-sm" id="copyResponse">کپی پاسخ</button>
+                  </div>
+                </div>
+                <div class="response-status">
+                  <span class="status-code pending" id="responseStatus">در انتظار</span>
+                  <span class="response-time" id="responseTime"></span>
+                </div>
+                <div class="response-body json" id="responseBody">یک endpoint را از سمت چپ انتخاب کنید یا آدرس را دستی وارد کنید.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services Tab -->
+      <div class="tab-panel" id="tab-services" role="tabpanel" aria-label="سرویس‌ها">
+        <div class="services-panel">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-6); flex-wrap: wrap; gap: var(--space-3);">
+            <h2 style="font-size: 1.25rem; font-weight: 700;">سرویس‌های سیلی</h2>
+            <button class="btn btn-primary" id="refreshServices">بررسی سلامت همه</button>
+          </div>
+          <div class="services-grid" id="servicesGrid"></div>
+        </div>
+      </div>
+
+      <!-- Logs Tab -->
+      <div class="tab-panel" id="tab-logs" role="tabpanel" aria-label="لاگ‌ها">
+        <div class="logs-panel">
+          <div class="logs-header">
+            <h2 style="font-size: 1rem; font-weight: 600;">لاگ‌های زنده</h2>
+            <div class="logs-toolbar">
+              <select class="select-field" id="logService">
+                <option value="all">همه سرویس‌ها</option>
+                <option value="gateway">Gateway</option>
+                <option value="nlu">NLU</option>
+                <option value="orchestrator">Orchestrator</option>
+                <option value="scope-guard">Scope Guard</option>
+                <option value="approval">Approval</option>
+                <option value="audit">Audit</option>
+                <option value="report">Report</option>
+                <option value="sylvie-mcp">Sylvie-MCP</option>
+                <option value="cell-supervisor">Cell Supervisor</option>
+                <option value="lab-orchestrator">Lab Orchestrator</option>
+                <option value="postgres">PostgreSQL</option>
+                <option value="redis">Redis</option>
+              </select>
+              <select class="select-field" id="logLevel">
+                <option value="all">همه سطوح</option>
+                <option value="error">فقط Error</option>
+                <option value="warn">Warning و Error</option>
+                <option value="info">Info و بالاتر</option>
+                <option value="debug">Debug و بالاتر</option>
+              </select>
+              <button class="btn btn-secondary btn-sm" id="clearLogs">پاک کردن</button>
+              <button class="btn btn-primary btn-sm" id="startLogs" data-running="false">شروع استریم</button>
+            </div>
+          </div>
+          <div class="logs-body">
+            <div class="logs-container" id="logsContainer">
+              <div class="logs-empty" id="logsEmpty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+                <p>برای مشاهده لاگ‌ها، دکمه «شروع استریم» را بزنید</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Tab -->
+      <div class="tab-panel" id="tab-settings" role="tabpanel" aria-label="تنظیمات">
+        <div class="settings-panel">
+          <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: var(--space-6);">تنظیمات کنسول</h2>
+
+          <div class="settings-section">
+            <div class="settings-section-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              ظاهر
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span class="setting-name">تم تیره/روشن</span>
+                <span class="setting-desc">تغییر تم رنگی برنامه</span>
+              </div>
+              <div class="setting-control">
+                <label class="toggle">
+                  <input type="checkbox" id="themeToggleSetting" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span class="setting-name">فونت کد</span>
+                <span class="setting-desc">فونت مورد استفاده در ترمینال و کد</span>
+              </div>
+              <div class="setting-control">
+                <select class="select-field" id="fontSelect">
+                  <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                  <option value="'Fira Code', monospace">Fira Code</option>
+                  <option value="'Cascadia Code', monospace">Cascadia Code</option>
+                  <option value="'Source Code Pro', monospace">Source Code Pro</option>
+                  <option value="'IBM Plex Mono', monospace">IBM Plex Mono</option>
+                  <option value="monospace">پیش‌فرض سیستم</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-section-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+              ترمینال
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span class="setting-name">اندازه فونت</span>
+              </div>
+              <div class="setting-control">
+                <input type="range" class="input-field" id="fontSizeRange" min="10" max="18" value="13" style="width: 150px;">
+                <span id="fontSizeValue">13px</span>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span class="setting-name">حالت مؤشر</span>
+              </div>
+              <div class="setting-control">
+                <select class="select-field" id="cursorStyle">
+                  <option value="block">بلوک (Block)</option>
+                  <option value="underline">خط زیرین (Underline)</option>
+                  <option value="bar">نوار (Bar)</option>
+                </select>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span class="setting-name">مؤشر چشمک‌زن</span>
+              </div>
+              <div class="setting-control">
+                <label class="toggle">
+                  <input type="checkbox" id="cursorBlink" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span class="setting-name">حجم بافر اسکرول</span>
+              </div>
+              <div class="setting-control">
+                <input type="number" class="input-field" id="scrollbackSize" value="10000" min="1000" max="100000" step="1000" style="width: 100px;">
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-section-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              اتصال و API
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span class="setting-name">آدرس پیش‌فرض API</span>
+              </div>
+              <div class="setting-control">
+                <input type="text" class="input-field" id="defaultApiUrl" value="http://localhost:8000" style="width: 250px;">
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span class="setting-name">توکن پیش‌فرض</span>
+              </div>
+              <div class="setting-control">
+                <input type="password" class="input-field" id="defaultToken" placeholder="JWT Token" style="width: 250px;">
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span class="setting-name">Timeout درخواست (ثانیه)</span>
+              </div>
+              <div class="setting-control">
+                <input type="number" class="input-field" id="requestTimeout" value="30" min="5" max="300" style="width: 80px;">
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <div class="settings-section-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              داده‌ها
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span class="setting-name">حذف داده‌های محلی</span>
+                <span class="setting-desc">پاک کردن تمام تنظیمات، تاریخچه و لاگ‌های ذخیره شده در مرورگر</span>
+              </div>
+              <div class="setting-control">
+                <button class="btn btn-secondary" id="clearLocalData">پاک کردن همه</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span class="setting-name">صادرات تنظیمات</span>
+              </div>
+              <div class="setting-control">
+                <button class="btn btn-secondary" id="exportSettings">دانلود JSON</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span class="setting-name">واردات تنظیمات</span>
+              </div>
+              <div class="setting-control">
+                <input type="file" id="importSettingsFile" accept=".json" style="display: none;">
+                <button class="btn btn-secondary" id="importSettingsBtn">انتخاب فایل</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Modal Template -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">عنوان</h3>
+        <button class="modal-close" id="modalClose" aria-label="بستن">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="ModalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xterm-addon-web-links@0.9.0/lib/xterm-addon-web-links.js"></script>
+  <script>
+    // ===== Global State =====
+    const state = {
+      terminal: null,
+      socket: null,
+      currentTab: 'terminal',
+      logEventSource: null,
+      services: [],
+      apiEndpoints: {},
+      settings: {}
+    };
+
+    // ===== DOM Elements =====
+    const els = {
+      tabs: document.querySelectorAll('.header-tab'),
+      panels: document.querySelectorAll('.tab-panel'),
+      sidebarItems: document.querySelectorAll('.sidebar-item'),
+      themeToggle: document.getElementById('themeToggle'),
+      themeIconSun: document.getElementById('themeIconSun'),
+      themeIconMoon: document.getElementById('themeIconMoon'),
+      connectionDot: document.getElementById('connectionDot'),
+      connectionText: document.getElementById('connectionText'),
+      terminalContainer: document.getElementById('terminal'),
+      terminalClear: document.getElementById('terminalClear'),
+      terminalReset: document.getElementById('terminalReset'),
+      apiBaseUrl: document.getElementById('apiBaseUrl'),
+      authToken: document.getElementById('authToken'),
+      apiEndpoints: document.getElementById('apiEndpoints'),
+      requestMethod: document.getElementById('requestMethod'),
+      requestUrl: document.getElementById('requestUrl'),
+      requestHeaders: document.getElementById('requestHeaders'),
+      requestBody: document.getElementById('requestBody'),
+      sendRequest: document.getElementById('sendRequest'),
+      copyResponse: document.getElementById('copyResponse'),
+      responseStatus: document.getElementById('responseStatus'),
+      responseTime: document.getElementById('responseTime'),
+      responseBody: document.getElementById('responseBody'),
+      refreshServices: document.getElementById('refreshServices'),
+      servicesGrid: document.getElementById('servicesGrid'),
+      logService: document.getElementById('logService'),
+      logLevel: document.getElementById('logLevel'),
+      clearLogs: document.getElementById('clearLogs'),
+      startLogs: document.getElementById('startLogs'),
+      logsContainer: document.getElementById('logsContainer'),
+      logsEmpty: document.getElementById('logsEmpty'),
+      toastContainer: document.getElementById('toastContainer'),
+      modalOverlay: document.getElementById('modalOverlay'),
+      modalClose: document.getElementById('modalClose'),
+      modalTitle: document.getElementById('modalTitle'),
+      modalBody: document.getElementById('modalBody'),
+      modalFooter: document.getElementById('ModalFooter'),
+      // Settings
+      themeToggleSetting: document.getElementById('themeToggleSetting'),
+      fontSelect: document.getElementById('fontSelect'),
+      fontSizeRange: document.getElementById('fontSizeRange'),
+      fontSizeValue: document.getElementById('fontSizeValue'),
+      cursorStyle: document.getElementById('cursorStyle'),
+      cursorBlink: document.getElementById('cursorBlink'),
+      scrollbackSize: document.getElementById('scrollbackSize'),
+      defaultApiUrl: document.getElementById('defaultApiUrl'),
+      defaultToken: document.getElementById('defaultToken'),
+      requestTimeout: document.getElementById('requestTimeout'),
+      clearLocalData: document.getElementById('clearLocalData'),
+      exportSettings: document.getElementById('exportSettings'),
+      importSettingsBtn: document.getElementById('importSettingsBtn'),
+      importSettingsFile: document.getElementById('importSettingsFile')
+    };
+
+    // ===== Utility Functions =====
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          ${type === 'success' ? '<polyline points="20 6 9 17 4 12"/>' : ''}
+          ${type === 'error' ? '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>' : ''}
+          ${type === 'warning' ? '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>' : ''}
+          ${type === 'info' ? '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>' : ''}
+        </svg>
+        <span>${message}</span>
+      `;
+      els.toastContainer.appendChild(toast);
+      setTimeout(() => { toast.style.animation = 'slideIn 0.3s ease reverse'; setTimeout(() => toast.remove(), 300); }, 5000);
+    }
+
+    function formatJSON(obj) {
+      try { return JSON.stringify(obj, null, 2); } catch { return String(obj); }
+    }
+
+    function syntaxHighlight(json) {
+      if (typeof json !== 'string') json = formatJSON(json);
+      return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, match => {
+        let cls = 'number';
+        if (/^"/.test(match)) { if (/:$/.test(match)) cls = 'key'; else cls = 'string'; }
+        else if (/true|false/.test(match)) cls = 'boolean';
+        else if (/null/.test(match)) cls = 'null';
+        return `<span class="json-${cls}">${match}</span>`;
+      });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // ===== Theme Management =====
+    function applyTheme(dark) {
+      if (dark) { document.documentElement.setAttribute('data-theme', 'dark'); els.themeIconSun.style.display = 'block'; els.themeIconMoon.style.display = 'none'; }
+      else { document.documentElement.removeAttribute('data-theme'); els.themeIconSun.style.display = 'none'; els.themeIconMoon.style.display = 'block'; }
+    }
+
+    function loadTheme() {
+      const saved = localStorage.getItem('theme');
+      if (saved) { applyTheme(saved === 'dark'); }
+      else { applyTheme(window.matchMedia('(prefers-color-scheme: dark)').matches); }
+    }
+
+    function saveTheme(dark) { localStorage.setItem('theme', dark ? 'dark' : 'light'); }
+
+    // ===== Settings Management =====
+    const defaultSettings = {
+      theme: 'dark', fontFamily: "'JetBrains Mono', monospace", fontSize: 13,
+      cursorStyle: 'block', cursorBlink: true, scrollback: 10000,
+      defaultApiUrl: 'http://localhost:8000', defaultToken: '', requestTimeout: 30
+    };
+
+    function loadSettings() {
+      try { state.settings = { ...defaultSettings, ...JSON.parse(localStorage.getItem('sylvie-console-settings') || '{}') }; }
+      catch { state.settings = { ...defaultSettings }; }
+      applySettings();
+    }
+
+    function saveSettings() { localStorage.setItem('sylvie-console-settings', JSON.stringify(state.settings)); }
+
+    function applySettings() {
+      const s = state.settings;
+      applyTheme(s.theme === 'dark');
+      document.documentElement.style.setProperty('--font-mono', s.fontFamily);
+      if (state.terminal) { state.terminal.options.fontFamily = s.fontFamily; state.terminal.options.fontSize = s.fontSize; state.terminal.options.cursorStyle = s.cursorStyle; state.terminal.options.cursorBlink = s.cursorBlink; state.terminal.options.scrollback = s.scrollback; }
+      els.themeToggleSetting.checked = s.theme === 'dark';
+      els.fontSelect.value = s.fontFamily;
+      els.fontSizeRange.value = s.fontSize; els.fontSizeValue.textContent = s.fontSize + 'px';
+      els.cursorStyle.value = s.cursorStyle; els.cursorBlink.checked = s.cursorBlink; els.scrollbackSize.value = s.scrollback;
+      els.defaultApiUrl.value = s.defaultApiUrl; els.defaultToken.value = s.defaultToken; els.requestTimeout.value = s.requestTimeout;
+      els.apiBaseUrl.value = s.defaultApiUrl; els.authToken.value = s.defaultToken;
+    }
+
+    // ===== Tab Navigation =====
+    function switchTab(tabName) {
+      state.currentTab = tabName;
+      els.tabs.forEach(t => { t.classList.toggle('active', t.dataset.tab === tabName); t.setAttribute('aria-selected', t.dataset.tab === tabName); });
+      els.panels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+      if (tabName === 'terminal' && state.terminal) { setTimeout(() => state.terminal.fit(), 50); }
+      if (tabName === 'services') { loadServices(); }
+      if (tabName === 'api') { loadApiEndpoints(); }
+    }
+
+    // ===== Terminal (xterm.js) =====
+    async function initTerminal() {
+      if (typeof Terminal === 'undefined') { showToast('xterm.js در حال بارگذاری...', 'warning'); await loadScript('https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js'); await loadScript('https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js'); await loadScript('https://cdn.jsdelivr.net/npm/xterm-addon-web-links@0.9.0/lib/xterm-addon-web-links.js'); }
+
+      state.terminal = new Terminal({
+        fontFamily: state.settings.fontFamily, fontSize: state.settings.fontSize,
+        cursorStyle: state.settings.cursorStyle, cursorBlink: state.settings.cursorBlink,
+        scrollback: state.settings.scrollback, theme: { background: '#0d1117', foreground: '#e6edf3', cursor: '#58a6ff', selection: 'rgba(88, 166, 255, 0.3)', black: '#484f58', red: '#f85149', green: '#3fb950', yellow: '#d29922', blue: '#58a6ff', magenta: '#a371f7', cyan: '#39c5cf', white: '#e6edf3', brightBlack: '#6e7681', brightRed: '#ff7b72', brightGreen: '#56d364', brightYellow: '#e3b341', brightBlue: '#79b8ff', brightMagenta: '#d2a8ff', brightCyan: '#56d4dd', brightWhite: '#ffffff' },
+        convertEol: true, allowProposedApi: true
+      });
+
+      const fitAddon = new FitAddon.FitAddon();
+      state.terminal.loadAddon(fitAddon);
+      state.terminal.loadAddon(new WebLinksAddon.WebLinksAddon());
+      state.terminal.open(els.terminalContainer);
+      fitAddon.fit();
+
+      window.addEventListener('resize', () => fitAddon.fit());
+
+      // Connect to WebSocket terminal backend
+      connectTerminalWebSocket();
+
+      state.terminal.onData(data => { if (state.socket && state.socket.readyState === WebSocket.OPEN) state.socket.send(JSON.stringify({ type: 'input', data })); });
+      state.terminal.onResize(({ cols, rows }) => { if (state.socket && state.socket.readyState === WebSocket.OPEN) state.socket.send(JSON.stringify({ type: 'resize', cols, rows })); });
+
+      els.terminalClear.addEventListener('click', () => state.terminal.clear());
+      els.terminalReset.addEventListener('click', () => { state.terminal.reset(); connectTerminalWebSocket(); });
+    }
+
+    function loadScript(src) { return new Promise((resolve, reject) => { const script = document.createElement('script'); script.src = src; script.onload = resolve; script.onerror = reject; document.head.appendChild(script); }); }
+
+    function connectTerminalWebSocket() {
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const wsUrl = `${protocol}//${window.location.host}/ws/terminal`;
+      state.socket = new WebSocket(wsUrl);
+
+      state.socket.onopen = () => { updateConnectionStatus(true); state.terminal.write('\r\n\x1b[32m● متصل به ترمینال سرور\x1b[0m\r\n$ '); };
+      state.socket.onmessage = (event) => { try { const msg = JSON.parse(event.data); if (msg.type === 'output') state.terminal.write(msg.data); else if (msg.type == 'error') state.terminal.write(`\r\n\x1b[31m${msg.data}\x1b[0m`); } catch { state.terminal.write(event.data); } };
+      state.socket.onclose = () => { updateConnectionStatus(false); state.terminal.write('\r\n\x1b[31m● قطع اتصال - تلاش برای وصل مجدد...\x1b[0m'); setTimeout(connectTerminalWebSocket, 3000); };
+      state.socket.onerror = () => { updateConnectionStatus(false); };
+    }
+
+    function updateConnectionStatus(connected) {
+      els.connectionDot.classList.toggle('connected', connected);
+      els.connectionDot.classList.toggle('connecting', !connected);
+      els.connectionText.textContent = connected ? 'متصل' : 'قطع شده';
+    }
+
+    // ===== Quick Commands =====
+    function runQuickCommand(cmd) {
+      switchTab('terminal');
+      if (state.terminal && state.socket && state.socket.readyState === WebSocket.OPEN) {
+        state.socket.send(JSON.stringify({ type: 'input', data: cmd + '\r' }));
+      }
+    }
+
+    // ===== API Explorer =====
+    const apiEndpointDefs = {
+      'gateway': [
+        { method: 'GET', path: '/v1/gateway/health', desc: 'سلامت Gateway' },
+        { method: 'GET', path: '/v1/gateway/routes', desc: 'لیست مسیرها' },
+        { method: 'POST', path: '/v1/gateway/auth/token', desc: 'دریافت توکن' }
+      ],
+      'nlu': [
+        { method: 'GET', path: '/v1/nlu/health', desc: 'سلامت NLU' },
+        { method: 'POST', path: '/v1/nlu/v1/parse', desc: 'پارس متن فارسی' },
+        { method: 'GET', path: '/v1/nlu/v1/intents', desc: 'لیست نیت‌ها' },
+        { method: 'GET', path: '/v1/nlu/v1/entities', desc: 'لیست موجودیت‌ها' }
+      ],
+      'orchestrator': [
+        { method: 'GET', path: '/v1/lab-orchestrator/health', desc: 'سلامت Orchestrator' },
+        { method: 'POST', path: '/v1/lab-orchestrator/v1/tasks', desc: 'ایجاد تسک' },
+        { method: 'GET', path: '/v1/lab-orchestrator/v1/tasks', desc: 'لیست تسک‌ها' },
+        { method: 'GET', path: '/v1/lab-orchestrator/v1/tasks/{id}', desc: 'جزئیات تسک' }
+      ],
+      'scope-guard': [
+        { method: 'GET', path: '/v1/scope-guard/health', desc: 'سلامت Scope Guard' },
+        { method: 'POST', path: '/v1/scope-guard/v1/check', desc: 'بررسی هدف' },
+        { method: 'POST', path: '/v1/scope-guard/v1/policy', desc: 'مدیریت پالیسی' }
+      ],
+      'approval': [
+        { method: 'GET', path: '/v1/approval/health', desc: 'سلامت Approval' },
+        { method: 'POST', path: '/v1/approval/v1/requests', desc: 'درخواست تایید' },
+        { method: 'GET', path: '/v1/approval/v1/requests', desc: 'لیست درخواست‌ها' }
+      ],
+      'audit': [
+        { method: 'GET', path: '/v1/audit/health', desc: 'سلامت Audit' },
+        { method: 'GET', path: '/v1/audit/v1/logs', desc: 'جستجوی لاگ‌ها' },
+        { method: 'POST', path: '/v1/audit/v1/logs', desc: 'ثبت لاگ' }
+      ],
+      'report': [
+        { method: 'GET', path: '/v1/report/health', desc: 'سلامت Report' },
+        { method: 'POST', path: '/v1/report/v1/reports', desc: 'تولید گزارش' },
+        { method: 'GET', path: '/v1/report/v1/reports', desc: 'لیست گزارش‌ها' },
+        { method: 'GET', path: '/v1/report/v1/reports/{id}/download', desc: 'دانلود گزارش' }
+      ],
+      'mcp': [
+        { method: 'GET', path: '/v1/mcp/health', desc: 'سلامت MCP' },
+        { method: 'POST', path: '/v1/mcp/v1/nmap/scan', desc: 'اسکن Nmap' },
+        { method: 'POST', path: '/v1/mcp/v1/nuclei/scan', desc: 'اسکن Nuclei' },
+        { method: 'POST', path: '/v1/mcp/v1/hydra/attack', desc: 'حمله Hydra' },
+        { method: 'POST', path: '/v1/mcp/v1/sqlmap/scan', desc: 'اسکن SQLMap' },
+        { method: 'POST', path: '/v1/mcp/v1/testssl/scan', desc: 'تست SSL' }
+      ]
+    };
+
+    function loadApiEndpoints() {
+      const baseUrl = els.apiBaseUrl.value;
+      const serviceKey = baseUrl.split(':').pop().split('/')[0];
+      const endpoints = apiEndpointDefs[serviceKey] || [];
+      els.apiEndpoints.innerHTML = endpoints.map((ep, i) => `
+        <button class="api-endpoint ${i === 0 ? 'active' : ''}" data-method="${ep.method}" data-path="${ep.path}" title="${ep.desc}">
+          <span class="method ${ep.method.toLowerCase()}">${ep.method}</span>
+          <span>${ep.path}</span>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.api-endpoint').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.api-endpoint').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          els.requestMethod.value = btn.dataset.method;
+          els.requestUrl.value = btn.dataset.path;
+          updateRequestBodyTemplate(btn.dataset.method, btn.dataset.path);
+        });
+      });
+
+      if (endpoints.length) { els.requestMethod.value = endpoints[0].method; els.requestUrl.value = endpoints[0].path; updateRequestBodyTemplate(endpoints[0].method, endpoints[0].path); }
+    }
+
+    function updateRequestBodyTemplate(method, path) {
+      const templates = {
+        '/v1/nlu/v1/parse': { text: 'اسکن پورت ۸۰ روی ۱۹۲.۱۶۸.۱.۱', engagement_id: 'test-001' },
+        '/v1/nlu/v1/intents': {}, '/v1/nlu/v1/entities': {},
+        '/v1/lab-orchestrator/v1/tasks': { engagement_id: 'eng-001', task_type: 'port_scan', targets: ['192.168.1.0/24'] },
+        '/v1/scope-guard/v1/check': { targets: ['192.168.1.0/24'], engagement_id: 'eng-001' },
+        '/v1/approval/v1/requests': { engagement_id: 'eng-001', action: 'port_scan', target: '192.168.1.1' },
+        '/v1/audit/v1/logs': { query: '', limit: 100 },
+        '/v1/report/v1/reports': { engagement_id: 'eng-001', format: 'pdf' },
+        '/v1/mcp/v1/nmap/scan': { targets: ['192.168.1.1'], ports: '80,443', arguments: '-sS -T4' },
+        '/v1/mcp/v1/nuclei/scan': { targets: ['https://example.com'], templates: ['cves/'], severity: ['critical', 'high'] },
+        '/v1/mcp/v1/hydra/attack': { target: '192.168.1.1', service: 'ssh', user_list: ['admin'], pass_list: ['password'] },
+        '/v1/mcp/v1/sqlmap/scan': { target: 'http://example.com/page?id=1', dbms: 'mysql' },
+        '/v1/mcp/v1/testssl/scan': { target: 'example.com:443' },
+        '/v1/gateway/auth/token': { username: 'admin', password: 'password' }
+      };
+      const template = templates[path] || {};
+      if (['POST', 'PUT'].includes(method) && Object.keys(template).length) { els.requestBody.value = formatJSON(template); }
+      else { els.requestBody.value = ''; }
+    }
+
+    async function sendApiRequest() {
+      const baseUrl = els.apiBaseUrl.value.replace(/\/$/, '');
+      const url = baseUrl + els.requestUrl.value;
+      const method = els.requestMethod.value;
+      const headers = { 'Content-Type': 'application/json' };
+      try { const h = JSON.parse(els.requestHeaders.value || '{}'); Object.assign(headers, h); } catch { showToast('هدرها JSON معتبر نیست', 'error'); return; }
+      const token = els.authToken.value.trim(); if (token) headers['Authorization'] = `Bearer ${token}`;
+
+      let body = null; if (['POST', 'PUT', 'PATCH'].includes(method)) { try { body = els.requestBody.value ? JSON.parse(els.requestBody.value) : null; } catch { showToast('بدنه درخواست JSON معتبر نیست', 'error'); return; } }
+
+      els.sendRequest.disabled = true; els.sendRequest.textContent = 'در حال ارسال...';
+      els.responseStatus.textContent = 'در انتظار...'; els.responseStatus.className = 'status-code pending'; els.responseTime.textContent = ''; els.responseBody.textContent = 'در حال ارسال درخواست...';
+
+      const start = performance.now();
+      try {
+        const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), state.settings.requestTimeout * 1000);
+        const res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined, signal: controller.signal });
+        clearTimeout(timeout);
+        const elapsed = (performance.now() - start).toFixed(0);
+        const contentType = res.headers.get('content-type') || '';
+        let data; if (contentType.includes('application/json')) data = await res.json(); else data = await res.text();
+
+        els.responseStatus.textContent = `${res.status} ${res.statusText}`;
+        els.responseStatus.className = 'status-code ' + (res.ok ? 'success' : 'error');
+        els.responseTime.textContent = `${elapsed}ms`;
+        els.responseBody.innerHTML = typeof data === 'string' ? escapeHtml(data) : syntaxHighlight(data);
+      } catch (err) {
+        clearTimeout(timeout);
+        els.responseStatus.textContent = 'خطا';
+        els.responseStatus.className = 'status-code error';
+        els.responseTime.textContent = '';
+        els.responseBody.textContent = err.name === 'AbortError' ? 'زمان‌بر (Timeout)' : `خطا: ${err.message}`;
+        showToast(`خطای درخواست: ${err.message}`, 'error');
+      } finally { els.sendRequest.disabled = false; els.sendRequest.textContent = 'ارسال درخواست'; }
+    }
+
+    function copyResponse() { const text = els.responseBody.textContent || els.responseBody.innerText; navigator.clipboard.writeText(text).then(() => showToast('پاسخ کپی شد', 'success')).catch(() => showToast('کپی ناموفق', 'error')); }
+
+    // ===== Services =====
+    async function loadServices() {
+      els.servicesGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--color-text-tertiary);padding:var(--space-8);">در حال بارگذاری...</div>';
+      const services = [
+        { key: 'gateway', name: 'Gateway', port: 8000, desc: 'پروکسی اصلی، احراز هویت، مسیریابی', endpoints: ['/v1/gateway/health', '/v1/gateway/routes', '/v1/gateway/auth/token'] },
+        { key: 'nlu', name: 'NLU Engine', port: 8001, desc: 'پردازش زبان طبیعی فارسی', endpoints: ['/v1/nlu/health', '/v1/nlu/v1/parse', '/v1/nlu/v1/intents'] },
+        { key: 'orchestrator', name: 'Orchestrator', port: 8002, desc: 'مدیریت تسک‌ها و کوئری مختبر', endpoints: ['/v1/lab-orchestrator/health', '/v1/lab-orchestrator/v1/tasks'] },
+        { key: 'scope-guard', name: 'Scope Guard', port: 8003, desc: 'اعتبارسنجی هدف و کنترل CIDR', endpoints: ['/v1/scope-guard/health', '/v1/scope-guard/v1/check'] },
+        { key: 'approval', name: 'Approval', port: 8004, desc: 'مدیریت درخواست/تایید اجرا', endpoints: ['/v1/approval/health', '/v1/approval/v1/requests'] },
+        { key: 'audit', name: 'Audit Log', port: 8005, desc: 'لاگ‌گذاری و جستجوی رویدادها', endpoints: ['/v1/audit/health', '/v1/audit/v1/logs'] },
+        { key: 'report', name: 'Report Generator', port: 8006, desc: 'تولید گزارش و مدیریت MinIO', endpoints: ['/v1/report/health', '/v1/report/v1/reports'] },
+        { key: 'sylvie-mcp', name: 'Sylvie-MCP', port: 8008, desc: 'ابزارهای تست نفوذ (nmap, nuclei, ...)', endpoints: ['/v1/mcp/health', '/v1/mcp/v1/nmap/scan', '/v1/mcp/v1/nuclei/scan'] },
+        { key: 'cell-supervisor', name: 'Cell Supervisor', port: 8007, desc: 'مدیریت سلول‌های اجرایی', endpoints: ['/v1/cell-supervisor/health'] },
+        { key: 'lab-orchestrator', name: 'Lab Orchestrator', port: 8009, desc: 'ارکستراسیون مختبرها', endpoints: ['/v1/lab-orchestrator/health'] }
+      ];
+
+      const results = await Promise.all(services.map(async s => {
+        try { const res = await fetch(`http://localhost:${s.port}${s.endpoints[0]}`, { method: 'GET', signal: AbortSignal.timeout(3000) }); return { ...s, healthy: res.ok, status: res.status }; } catch { return { ...s, healthy: false, status: 0 }; }
+      }));
+
+      state.services = results;
+      renderServices(results);
+    }
+
+    function renderServices(services) {
+      els.servicesGrid.innerHTML = services.map(s => `
+        <article class="service-card">
+          <div class="service-header">
+            <div class="service-name">${s.name}</div>
+            <span class="service-port">${s.port}</span>
+          </div>
+          <div class="service-status ${s.healthy ? 'healthy' : 'unhealthy'}" title="${s.healthy ? 'سالم' : 'غیر سالم'}"></div>
+          <p class="service-desc">${s.desc}</p>
+          <div class="service-endpoints">
+            ${s.endpoints.map(e => `<span class="endpoint-tag" data-url="http://localhost:${s.port}${e}">${e}</span>`).join('')}
+          </div>
+          <div class="service-actions">
+            <button class="btn btn-primary btn-sm" onclick="testService('${s.key}', ${s.port})">تست</button>
+            <button class="btn btn-secondary btn-sm" onclick="viewLogs('${s.key}')">لاگ‌ها</button>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.endpoint-tag').forEach(tag => { tag.addEventListener('click', () => { switchTab('api'); els.apiBaseUrl.value = tag.dataset.url.replace(/\/v1.*/, ''); loadApiEndpoints(); setTimeout(() => { const btn = document.querySelector(`.api-endpoint[data-path="${tag.dataset.url.split('/v1')[1]}"]`); if (btn) btn.click(); }, 100); }); });
+    }
+
+    window.testService = async (key, port) => {
+      try { const res = await fetch(`http://localhost:${port}/v1/${key}/health`, { signal: AbortSignal.timeout(3000) }); showToast(`${key}: ${res.ok ? 'سالم ✓' : 'خطا ✗'} (${res.status})`, res.ok ? 'success' : 'error'); } catch { showToast(`${key}: недоступ`, 'error'); }
+    };
+
+    window.viewLogs = (key) => { switchTab('logs'); els.logService.value = key; startLogStream(); };
+
+    // ===== Logs =====
+    function startLogStream() {
+      if (state.logEventSource) { state.logEventSource.close(); }
+      const service = els.logService.value; const level = els.logLevel.value;
+      const url = `/api/logs/stream?service=${service}&level=${level}`;
+      state.logEventSource = new EventSource(url);
+      els.logsEmpty.style.display = 'none';
+      els.startLogs.textContent = 'توقف استریم'; els.startLogs.dataset.running = 'true';
+
+      state.logEventSource.onmessage = (e) => { try { const log = JSON.parse(e.data); appendLog(log); } catch { appendLog({ message: e.data, level: 'info', service: 'raw', time: new Date().toISOString() }); } };
+      state.logEventSource.onerror = () => { showToast('خطا در استریم لاگ‌ها', 'error'); stopLogStream(); };
+    }
+
+    function stopLogStream() { if (state.logEventSource) { state.logEventSource.close(); state.logEventSource = null; } els.startLogs.textContent = 'شروع استریم'; els.startLogs.dataset.running = 'false'; }
+
+    function appendLog(log) {
+      const div = document.createElement('div');
+      div.className = 'log-line';
+      const time = new Date(log.time || Date.now()).toLocaleTimeString('fa-IR', { hour12: false });
+      div.innerHTML = `<span class="log-time">${time}</span><span class="log-level ${log.level}">${log.level.toUpperCase()}</span><span class="log-service">[${log.service}]</span><span class="log-message">${escapeHtml(log.message)}</span>`;
+      els.logsContainer.insertBefore(div, els.logsContainer.firstChild);
+      while (els.logsContainer.children.length > 1000) els.logsContainer.removeChild(els.logsContainer.lastChild);
+    }
+
+    function clearLogs() { els.logsContainer.innerHTML = ''; els.logsEmpty.style.display = 'flex'; }
+
+    // ===== Event Listeners =====
+    function initEventListeners() {
+      // Tabs
+      els.tabs.forEach(tab => tab.addEventListener('click', () => switchTab(tab.dataset.tab)));
+      els.sidebarItems.forEach(item => { item.addEventListener('click', () => { if (item.dataset.action === 'quick-cmd') runQuickCommand(item.dataset.cmd); else if (item.dataset.action === 'new-terminal') { showToast('ترمینال جدید در نسخه کامل', 'info'); } }); });
+
+      // Theme
+      els.themeToggle.addEventListener('click', () => { const dark = !document.documentElement.hasAttribute('data-theme'); applyTheme(dark); saveTheme(dark); state.settings.theme = dark ? 'dark' : 'light'; saveSettings(); });
+      els.themeToggleSetting.addEventListener('change', () => { const dark = els.themeToggleSetting.checked; applyTheme(dark); saveTheme(dark); state.settings.theme = dark ? 'dark' : 'light'; saveSettings(); });
+
+      // Terminal
+      els.terminalClear.addEventListener('click', () => { if (state.terminal) state.terminal.clear(); });
+      els.terminalReset.addEventListener('click', () => { if (state.terminal) { state.terminal.reset(); connectTerminalWebSocket(); } });
+
+      // API
+      els.apiBaseUrl.addEventListener('change', loadApiEndpoints);
+      els.sendRequest.addEventListener('click', sendApiRequest);
+      els.copyResponse.addEventListener('click', copyResponse);
+      els.requestMethod.addEventListener('change', () => updateRequestBodyTemplate(els.requestMethod.value, els.requestUrl.value));
+      els.requestUrl.addEventListener('change', () => updateRequestBodyTemplate(els.requestMethod.value, els.requestUrl.value));
+
+      // Services
+      els.refreshServices.addEventListener('click', loadServices);
+
+      // Logs
+      els.startLogs.addEventListener('click', () => { if (els.startLogs.dataset.running === 'true') stopLogStream(); else startLogStream(); });
+      els.clearLogs.addEventListener('click', clearLogs);
+      els.logService.addEventListener('change', () => { if (els.startLogs.dataset.running === 'true') startLogStream(); });
+      els.logLevel.addEventListener('change', () => { if (els.startLogs.dataset.running === 'true') startLogStream(); });
+
+      // Settings
+      els.fontSelect.addEventListener('change', () => { state.settings.fontFamily = els.fontSelect.value; saveSettings(); applySettings(); });
+      els.fontSizeRange.addEventListener('input', () => { state.settings.fontSize = parseInt(els.fontSizeRange.value); els.fontSizeValue.textContent = state.settings.fontSize + 'px'; saveSettings(); applySettings(); });
+      els.cursorStyle.addEventListener('change', () => { state.settings.cursorStyle = els.cursorStyle.value; saveSettings(); applySettings(); });
+      els.cursorBlink.addEventListener('change', () => { state.settings.cursorBlink = els.cursorBlink.checked; saveSettings(); applySettings(); });
+      els.scrollbackSize.addEventListener('change', () => { state.settings.scrollback = parseInt(els.scrollbackSize.value); saveSettings(); applySettings(); });
+      els.defaultApiUrl.addEventListener('change', () => { state.settings.defaultApiUrl = els.defaultApiUrl.value; saveSettings(); applySettings(); });
+      els.defaultToken.addEventListener('change', () => { state.settings.defaultToken = els.defaultToken.value; saveSettings(); applySettings(); });
+      els.requestTimeout.addEventListener('change', () => { state.settings.requestTimeout = parseInt(els.requestTimeout.value); saveSettings(); });
+
+      els.clearLocalData.addEventListener('click', () => { if (confirm('تمام داده‌های محلی پاک می‌شوند. مطمئن هستید؟')) { localStorage.clear(); showToast('داده‌های محلی پاک شد', 'success'); setTimeout(() => location.reload(), 1000); } });
+      els.exportSettings.addEventListener('click', () => { const blob = new Blob([JSON.stringify(state.settings, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'sylvie-console-settings.json'; a.click(); URL.revokeObjectURL(url); showToast('تنظیمات صادر شد', 'success'); });
+      els.importSettingsBtn.addEventListener('click', () => els.importSettingsFile.click());
+      els.importSettingsFile.addEventListener('change', (e) => { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (evt) => { try { state.settings = { ...defaultSettings, ...JSON.parse(evt.target.result) }; saveSettings(); applySettings(); showToast('تنظیمات وارد شد', 'success'); } catch { showToast('فایل نامعتبر', 'error'); } }; reader.readAsText(file); });
+
+      // Modal close
+      els.modalClose.addEventListener('click', () => els.modalOverlay.classList.remove('open'));
+      els.modalOverlay.addEventListener('click', (e) => { if (e.target === els.modalOverlay) els.modalOverlay.classList.remove('open'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') els.modalOverlay.classList.remove('open'); });
+    }
+
+    // ===== Init =====
+    async function init() {
+      loadTheme(); loadSettings(); initEventListeners(); await initTerminal(); loadApiEndpoints(); loadServices();
+      // Auto-start logs if on logs tab
+      if (state.currentTab === 'logs') startLogStream();
+      showToast('کنسول سیلی بارگذاری شد', 'success');
+    }
+
+    // Handle visibility change
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { if (state.logEventSource) stopLogStream(); } else { if (state.currentTab === 'logs' && !state.logEventSource) startLogStream(); } });
+
+    init();
+  </script>
+</body>
+</html>

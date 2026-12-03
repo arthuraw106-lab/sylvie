@@ -1,0 +1,55 @@
+# Sylvie MCP Service
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    libpq-dev \
+    curl \
+    unzip \
+    nmap \
+    hydra \
+    sqlmap \
+    xxd \
+    procps \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install nuclei
+RUN curl -sSL https://github.com/projectdiscovery/nuclei/releases/download/v3.2.0/nuclei_3.2.0_linux_amd64.zip -o /tmp/nuclei.zip && \
+    unzip /tmp/nuclei.zip -d /usr/local/bin/ && \
+    rm /tmp/nuclei.zip
+
+# Install testssl.sh
+RUN curl -sSL https://testssl.sh/testssl.sh -o /usr/local/bin/testssl.sh && \
+    chmod +x /usr/local/bin/testssl.sh && \
+    ln -s /usr/bin/xxd /usr/local/bin/hexdump
+
+WORKDIR /app
+
+COPY requirements.txt ./
+
+COPY services/ ./services/
+COPY shared/ ./shared/
+COPY sylvie_mcp/ ./sylvie_mcp/
+COPY hermes_integration/ ./hermes_integration/
+COPY schemas/ ./schemas/
+COPY db/ ./db/
+COPY glossary/ ./glossary/
+COPY report_templates/ ./report_templates/
+COPY scripts/ ./scripts/
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+RUN useradd --create-home --shell /bin/bash appuser && \
+    chown -R appuser:appuser /app
+USER appuser
+
+EXPOSE 8000
+
+CMD ["python", "-m", "uvicorn", "sylvie_mcp.main:app", "--host", "0.0.0.0", "--port", "8000"]

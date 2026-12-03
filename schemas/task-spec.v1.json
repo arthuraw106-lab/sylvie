@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://secops.internal/schemas/task-spec.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "task_id", "input", "intent", "operation_class", "target", "authorization", "subtasks", "interpretation", "status"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "task_id": {"type": "string", "format": "uuid"},
+    "input": {
+      "type": "object",
+      "required": ["original_text", "detected_languages", "normalized_text"],
+      "properties": {
+        "original_text": {"type": "string", "maxLength": 20000},
+        "detected_languages": {"type": "array", "items": {"enum": ["fa", "en", "fa-latn", "other"]}},
+        "normalized_text": {"type": "string"},
+        "artifacts": {"type": "array", "items": {"$ref": "#/$defs/artifactRef"}},
+        "flags": {"type": "array", "items": {"enum": ["bidi_in_identifier", "mixed_script_host", "leading_zero_ip", "encoded_payload", "very_long_input"]}}
+      }
+    },
+    "intent": {
+      "type": "object",
+      "required": ["primary", "confidence"],
+      "properties": {
+        "primary": {"$ref": "#/$defs/intentCode"},
+        "secondary": {"type": "array", "items": {"$ref": "#/$defs/intentCode"}},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "alternatives": {"type": "array", "items": {"$ref": "#/$defs/intentCode"}}
+      }
+    },
+    "operation_class": {"enum": ["C0", "C1", "C2", "C3", "C4", "LAB", "PROHIBITED"]},
+    "target": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["none", "artifact", "asset", "repo", "lab_range"]},
+        "identifiers": {"type": "array", "items": {"type": "string"}},
+        "resolved_asset_ids": {"type": "array", "items": {"type": "string", "format": "uuid"}},
+        "in_scope": {"enum": ["yes", "no", "unknown", "not_applicable"]}
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "engagement_id": {"type": ["string", "null"], "format": "uuid"},
+        "status": {"enum": ["not_required", "verified", "missing", "expired", "denied"]}
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "time_window": {"type": "object", "properties": {"start": {"type": "string", "format": "date-time"}, "end": {"type": "string", "format": "date-time"}}},
+        "max_rate_pps": {"type": "integer", "minimum": 1},
+        "depth": {"enum": ["overview", "standard", "deep"]}
+      }
+    },
+    "subtasks": {"type": "array", "minItems": 1, "maxItems": 25, "items": {"$ref": "#/$defs/subtask"}},
+    "missing_information": {"type": "array", "items": {"type": "object", "required": ["field", "blocking"], "properties": {"field": {"type": "string"}, "blocking": {"type": "boolean"}, "assumed_default": {"type": "string"}}}},
+    "clarification_questions": {"type": "array", "maxItems": 3, "items": {"type": "object", "required": ["id", "text_fa", "text_en"], "properties": {"id": {"type": "string"}, "text_fa": {"type": "string"}, "text_en": {"type": "string"}, "choices": {"type": "array", "items": {"type": "string"}}}}},
+    "interpretation": {"type": "object", "required": ["fa", "en"], "properties": {"fa": {"type": "string"}, "en": {"type": "string"}, "will_do": {"type": "array", "items": {"type": "string"}}, "will_not_do": {"type": "array", "items": {"type": "string"}}, "assumptions": {"type": "array", "items": {"type": "string"}}}},
+    "output": {"type": "object", "properties": {"language": {"enum": ["fa", "en", "both"]}, "formats": {"type": "array", "items": {"enum": ["chat", "report_md", "report_pdf", "report_docx", "json"]}}}},
+    "risk": {"type": "object", "properties": {"level": {"enum": ["low", "medium", "high"]}, "requires_approval": {"type": "boolean"}}},
+    "status": {"enum": ["draft", "needs_clarification", "awaiting_confirmation", "confirmed", "rejected", "prohibited"]},
+    "spec_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+  "$defs": {
+    "intentCode": {"enum": ["EDU_EXPLAIN", "EDU_LAB", "NET_ARCH_REVIEW", "NET_CONFIG_REVIEW", "DEF_HARDENING", "DEF_DETECTION", "LOG_ANALYSIS", "CODE_REVIEW", "THREAT_MODEL", "VULN_ASSESS_PASSIVE", "VULN_ASSESS_ACTIVE", "RESEARCH", "REPORT", "CLARIFY_ONLY", "OUT_OF_SCOPE", "PROHIBITED"]},
+    "artifactRef": {"type": "object", "required": ["artifact_id", "sha256", "media_type"], "properties": {"artifact_id": {"type": "string", "format": "uuid"}, "sha256": {"type": "string"}, "media_type": {"type": "string"}, "provenance": {"enum": ["user_upload", "tool_output", "web", "system"]}}},
+    "subtask": {"type": "object", "required": ["id", "agent", "goal", "operation_class"], "properties": {"id": {"type": "string"}, "agent": {"enum": ["network", "defensive", "vuln", "code", "log", "threat_model", "docs", "research"]}, "goal": {"type": "string"}, "operation_class": {"enum": ["C0", "C1", "C2", "C3", "C4", "LAB"]}, "depends_on": {"type": "array", "items": {"type": "string"}}, "inputs": {"type": "array", "items": {"$ref": "#/$defs/artifactRef"}}}}
+  }
+}

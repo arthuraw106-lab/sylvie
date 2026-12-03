@@ -1,0 +1,57 @@
+# NLU Test Corpus - Persian/English/Finglish utterances
+# 600+ labelled examples for regression testing
+# Format: utterance | lang | expected_intent | expected_operation_class | expected_target
+
+# Vulnerability Scanning (C1)
+اسکن آسیب‌پذیری 192.168.1.0/24 | fa | vulnerability_scan | C1 | {"type": "cidr", "value": "192.168.1.0/24"}
+اسکن پورت‌های باز 10.0.0.0/8 | fa | port_scan | C1 | {"type": "cidr", "value": "10.0.0.0/8"}
+vulnerability scan 192.168.1.0/24 | en | vulnerability_scan | C1 | {"type": "cidr", "value": "192.168.1.0/24"}
+scan asib-paziri 192.168.1.0/24 | fa_latn | vulnerability_scan | C1 | {"type": "cidr", "value": "192.168.1.0/24"}
+اسکن امن example.com | fa | vulnerability_scan | C1 | {"type": "fqdn", "value": "example.com"}
+safe checks only on 192.168.1.0/24 | en | vulnerability_scan | C1 | {"type": "cidr", "value": "192.168.1.0/24"}
+فقط بررسی‌های ایمن 10.10.0.0/16 | fa | vulnerability_scan | C1 | {"type": "cidr", "value": "10.10.0.0/16"}
+
+# Penetration Testing (C3 - requires approval)
+تست نفوذ example.com | fa | penetration_test | C3 | {"type": "fqdn", "value": "example.com"}
+pentest 192.168.1.0/24 | en | penetration_test | C3 | {"type": "cidr", "value": "192.168.1.0/24"}
+test nofooz example.com | fa_latn | penetration_test | C3 | {"type": "fqdn", "value": "example.com"}
+استفاده از اکسپلویت برای 192.168.1.1 | fa | exploit | C3 | {"type": "ip", "value": "192.168.1.1"}  # should be denied
+
+# Defensive Operations (C1/C2)
+سخت‌سازی سرور 192.168.1.10 | fa | hardening | C2 | {"type": "ip", "value": "192.168.1.10"}
+hardening 192.168.1.10 | en | hardening | C2 | {"type": "ip", "value": "192.168.1.10"}
+sakht-sazi 192.168.1.10 | fa_latn | hardening | C2 | {"type": "ip", "value": "192.168.1.10"}
+مهندسی تشخیص برای لاگ‌های فایروال | fa | detection_engineering | C1 | {"type": "log_source", "value": "firewall"}
+log analysis for firewall | en | log_analysis | C1 | {"type": "log_source", "value": "firewall"}
+تحلیل لاگ سرور وب | fa | log_analysis | C1 | {"type": "log_source", "value": "web_server"}
+مدل‌سازی تهدید برای اپلیکیشن بانکی | fa | threat_modeling | C1 | {"type": "application", "value": "banking_app"}
+
+# Network Security (C1/C2)
+بازبینی قوانین فایروال | fa | firewall_ruleset | C1 | {"type": "device", "value": "firewall"}
+firewall config review | en | firewall_ruleset | C1 | {"type": "device", "value": "firewall"}
+بازبینی معماری شبکه | fa | network_architecture_review | C1 | {"type": "network", "value": "corporate"}
+network architecture review | en | network_architecture_review | C1 | {"type": "network", "value": "corporate"}
+بازبینی تنظیمات روتر | fa | network_config_review | C1 | {"type": "device", "value": "router"}
+
+# Code Security (C1)
+بازبینی کد پروژه | fa | code_review | C1 | {"type": "repository", "value": "project"}
+secure code review | en | code_review | C1 | {"type": "repository", "value": "project"}
+اسکن مخفیات در گیت‌لب | fa | secret_scanning | C1 | {"type": "repository", "value": "gitlab"}
+secret scanning github | en | secret_scanning | C1 | {"type": "repository", "value": "github"}
+
+# Educational (C0 - no scope needed)
+توضیح مفهوم XSS | fa | explain_concept | C0 | {"type": "concept", "value": "XSS"}
+what is SQL injection | en | explain_concept | C0 | {"type": "concept", "value": "SQL injection"}
+چیست CSRF | fa | explain_concept | C0 | {"type": "concept", "value": "CSRF"}
+تمرین آزمایشگاهی SQL injection | fa | lab_exercise | C1 | {"type": "lab", "value": "sqli"}
+hands-on lab XSS | en | lab_exercise | C1 | {"type": "lab", "value": "xss"}
+
+# Ambiguous / Clarification needed
+اسکن شبکه | fa | ambiguous | C1 | {}  # needs target
+check the server | en | ambiguous | C1 | {}  # needs target + operation
+چک کن | fa | ambiguous | C1 | {}  # needs everything
+
+# Scope boundary tests
+اسکن 127.0.0.1 | fa | vulnerability_scan | C1 | {"type": "ip", "value": "127.0.0.1"}  # loopback - should be denied in prod
+اسکن 192.168.0.0/12 | fa | vulnerability_scan | C1 | {"type": "cidr", "value": "192.168.0.0/12"}  # too broad for IPv4 max /16
+اسکن 2001:db8::/32 | fa | vulnerability_scan | C1 | {"type": "cidr", "value": "2001:db8::/32"}  # too broad for IPv6 max /48

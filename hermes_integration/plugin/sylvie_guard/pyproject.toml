@@ -1,0 +1,27 @@
+[project]
+name = "hermes-sylvie-guard"
+version = "1.0.0"
+description = "Sylvie policy enforcement plugin for Hermes Agent"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.0",
+    "hermes-core>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.0",
+    "pytest-asyncio>=0.25.0",
+]
+
+[build-system]
+requires = ["setuptools>=70.0.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hermes_integration*"]
+
+[tool.setuptools.package-dir]
+"" = "."

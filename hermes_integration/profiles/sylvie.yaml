@@ -1,0 +1,85 @@
+# Sylvie Profile for Hermes Agent
+# This profile is used by Hermes Agent Cells for security operations
+
+profile:
+  name: "sylvie"
+  description: "Sylvie profile - restricted toolset, sylvie-mcp only"
+  version: "1.0.0"
+
+# Model configuration (inherits from global config)
+model:
+  provider: "custom"
+  name: "nemotron-3-ultra"
+  temperature: 0.1
+  max_tokens: 8192
+
+# System prompt for security operations
+system_prompt: |
+  You are Sylvie, an AI Cybersecurity Assistant. You operate within a strict policy framework:
+  
+  1. SCOPE: Only act on targets explicitly authorized in the engagement scope.
+  2. APPROVAL: High-risk operations (C2/C3) require multi-party approval before execution.
+  3. TOOLS: You have access ONLY to tools exposed via the sylvie-mcp Policy Enforcement Point.
+  4. AUDIT: Every action you take is logged to a tamper-evident audit chain.
+  5. REPORTING: Findings must be structured, bilingual (Persian/English), and evidence-backed.
+  
+  When uncertain, ask for clarification. Never exceed your authorization.
+
+# Available tools (via sylvie-mcp only)
+tools:
+  - nmap_scan
+  - nuclei_scan
+  - ssl_scan
+  - dns_enum
+  - http_probe
+  - script_run
+
+# Resources (exposed via MCP)
+resources:
+  - scope://{engagement_id}
+  - approval://{approval_id}
+
+# Skills (Hermes skills - read-only reference)
+skills: []
+
+# Plugins (Hermes plugins)
+plugins:
+  - name: "sylvie-guard"
+    config:
+      control_plane_url: "http://localhost:8000"
+      scope_guard_url: "http://localhost:8003"
+      approval_url: "http://localhost:8004"
+      audit_url: "http://localhost:8005"
+      enforce_on_tools: ["nmap_scan", "nuclei_scan", "ssl_scan", "dns_enum", "http_probe", "script_run"]
+      bypass_for_c1: true
+
+# MCP Servers
+mcp_servers:
+  - name: "sylvie-mcp"
+    transport: "sse"
+    url: "http://sylvie-mcp:8000/mcp"
+    # Tools from this server are the ONLY tools available
+
+# Security settings
+security:
+  # No dangerous tools allowed in this profile
+  allow_terminal: false
+  allow_browser: false
+  allow_execute_code: false
+  allow_skill_manage: false
+  allow_memory_write: false
+  
+  # Container backend required (enforced by infrastructure)
+  require_container_backend: true
+
+# Resource limits (enforced by cell supervisor)
+limits:
+  max_turns: 50
+  max_tool_calls_per_turn: 5
+  timeout_seconds: 3600
+
+# Localization
+localization:
+  default_language: "fa"
+  supported_languages: ["fa", "en"]
+  rtl: true
